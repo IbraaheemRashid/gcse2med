@@ -386,6 +386,11 @@ function pickerRow(label, hint, options, current, onPick, extraClass) {
   return frag;
 }
 
+// Tells the website a test started or finished. Only the subject is passed on, never answers or scores.
+function announce(stage) {
+  window.dispatchEvent(new CustomEvent('g2m:assessment', { detail: { stage, subject: CFG.subject.toLowerCase() } }));
+}
+
 function startNewTest() {
   clearSavedState();
   const ids = buildTest(state.tier, state.course);
@@ -403,6 +408,7 @@ function startNewTest() {
   saveState();
   startTimer();
   render();
+  announce('start');
 }
 
 function renderIntro() {
@@ -643,6 +649,7 @@ function finishRound() {
     state.screen = 'results';
     stopTimer();
     writeJSON(LAST_KEY, state);
+    announce('finish');
   }
   saveState();
   render();

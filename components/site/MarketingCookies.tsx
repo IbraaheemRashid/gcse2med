@@ -9,7 +9,7 @@ type Choice = "allow" | "decline";
 
 declare global {
   interface Window {
-    fbq?: (command: string, value: string) => void;
+    fbq?: (...args: unknown[]) => void;
   }
 }
 
@@ -92,7 +92,8 @@ export function MarketingCookies() {
         >
           <h2 id="marketing-cookie-title" className="text-lg font-bold">Optional advertising cookies</h2>
           <p className="mt-2 text-sm leading-relaxed">
-            Can we share the pages you visit with Meta (Facebook and Instagram) to see how our ads perform?
+            Can we tell Meta (Facebook and Instagram) which pages you visit, when you start or finish an assessment
+            and when you ask for a consultation? It shows us how our ads perform. We don’t send your answers or score.
             You can use every assessment either way. If you’re under 13, choose “Keep off”.
             {" "}<Link href="/privacy#advertising-cookies" className="underline" onClick={() => { setDismissed(true); setEditing(false); }}>Privacy policy</Link>
           </p>

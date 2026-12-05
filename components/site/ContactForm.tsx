@@ -7,6 +7,7 @@ import { Field, checkboxClasses, inputClasses } from "@/components/ui/Field";
 import { Turnstile } from "@/components/site/Turnstile";
 import { site } from "@/content/site";
 import { subjects, levels } from "@/content/subjects";
+import { trackBookingLead } from "@/lib/track";
 
 const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
 
@@ -53,6 +54,7 @@ export function ContactForm({ consultation = false }: { consultation?: boolean }
       if (!response.ok) throw new Error(payload.error ?? "Something went wrong.");
 
       setStatus("sent");
+      if (consultation) trackBookingLead();
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Something went wrong.");
       setStatus("error");

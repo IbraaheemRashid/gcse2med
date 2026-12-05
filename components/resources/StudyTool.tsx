@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createToolEnvironment } from "@/lib/learning-tool-runtime";
+import { trackAssessmentComplete, trackAssessmentStart } from "@/lib/track";
 import { learningToolStyles } from "./learning-tool-styles";
 
 type ToolModule = { markup: string; styles: string; mount: (...args: ReturnType<typeof createToolEnvironment>["args"]) => void };
@@ -15,6 +16,12 @@ export function StudyTool({ id }: { id: string }) {
     let active=true;
     let environment: ReturnType<typeof createToolEnvironment> | undefined;
     const url=`/learning-tools/${id}.js`;
+    const onAssessment=(event: Event) => {
+      const { stage, subject } = (event as CustomEvent<{ stage: string; subject: string }>).detail;
+      if(stage==="start") trackAssessmentStart(subject);
+      if(stage==="finish") trackAssessmentComplete(subject);
+    };
+    window.addEventListener("g2m:assessment",onAssessment);
     import(/* webpackIgnore: true */ url).then((tool: ToolModule) => {
       if(!active) return;
       // Only build-generated, same-origin content is mounted; no user HTML.
@@ -27,7 +34,7 @@ export function StudyTool({ id }: { id: string }) {
       environment?.dispose();
       setStatus("error");
     });
-    return () => { active=false; environment?.dispose(); };
+    return () => { active=false; window.removeEventListener("g2m:assessment",onAssessment); environment?.dispose(); };
   }, [id]);
   return <div className="study-tool">
     {status==="loading" && <p role="status" className="rounded-card border border-ink-200 bg-white p-8 text-ink-600">Loading your study tools…</p>}

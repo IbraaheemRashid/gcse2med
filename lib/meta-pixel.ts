@@ -1,5 +1,5 @@
 export const META_PIXEL_ID = "1345525060934650";
-export const MARKETING_COOKIE = "gcse2med_marketing";
+export const MARKETING_COOKIE = "gcse2med_marketing_v2";
 
 // Kept inert in the shared head until the visitor chooses to allow Meta.
 // The App Router reports navigation, so the SDK must not also track history.

@@ -66,7 +66,8 @@ export default function PrivacyPage() {
           </li>
           <li>
             <strong>Website visits.</strong> We collect aggregate page-view statistics.
-            If you allow advertising cookies, we also share page visits with Meta.
+            If you allow advertising cookies, we also share page visits with Meta, and tell it
+            when an assessment is started or finished and when a consultation request is sent.
           </li>
         </ul>
       </LegalSection>
@@ -124,8 +125,10 @@ export default function PrivacyPage() {
         </ul>
         <p>
           If you allow advertising cookies, Meta receives the address of the page you visit,
-          browser information, your IP address and cookie identifiers. Meta may match the
-          visit to a Facebook or Instagram account to measure and personalise advertising.
+          browser information, your IP address and cookie identifiers. It is also told when
+          you start or finish an assessment (and in which subject) and when you send a
+          consultation request. Meta may match this to a Facebook or Instagram account to
+          measure and personalise advertising.
           See <a href="https://www.facebook.com/privacy/policy/">Meta’s privacy policy</a>.
         </p>
         <p>
@@ -176,14 +179,15 @@ export default function PrivacyPage() {
       <LegalSection heading="Cookies">
         <p id="advertising-cookies">
           Advertising cookies start switched off. If you are 13 or older, you can
-          allow the Meta Pixel to count page visits, including visits to an assessment.
-          We send a page-view event. Assessment answers, scores and email addresses
-          are excluded from that event. You can use the whole site with the pixel off.
+          allow the Meta Pixel to count page visits, assessments started and finished
+          (with the subject) and consultation requests sent. Assessment answers, scores,
+          names, email addresses and phone numbers are not included. You can use the whole
+          site with the pixel off.
         </p>
         <p>
           A cookie remembers your choice in this browser for 180 days. To switch the
           pixel on or off, open Cookie settings at the bottom of any page. Switching it
-          off stops future page-view events. You can also clear cookies in your browser.
+          off stops future events. You can also clear cookies in your browser.
         </p>
         <p>
           Your browser may also store progress on your device so you can return to an
