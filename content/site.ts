@@ -42,7 +42,6 @@ export const introVideoUrl = process.env.NEXT_PUBLIC_INTRO_VIDEO_URL ?? "";
 
 export const primaryNav = [
   { href: "/how-it-works", label: "How it works" },
-  { href: "/subjects-pricing", label: "Subjects & pricing" },
   { href: "/assessment", label: "Free assessment" },
   { href: "/resources", label: "Resources" },
   { href: "/about", label: "About" },
@@ -51,14 +50,13 @@ export const primaryNav = [
 export const footerNav = {
   Learn: [
     { href: "/how-it-works", label: "How it works" },
-    { href: "/subjects-pricing", label: "Subjects & pricing" },
     { href: "/resources", label: "Resources" },
     { href: "/assessment", label: "Free assessment" },
   ],
   Company: [
     { href: "/about", label: "About us" },
     { href: "/contact", label: "Contact" },
-    { href: "/book", label: "Book a consultation" },
+    { href: "/book", label: "Have a chat" },
   ],
   Legal: [
     { href: "/about#safeguarding", label: "Safeguarding" },

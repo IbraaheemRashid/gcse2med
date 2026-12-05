@@ -167,8 +167,8 @@ export default function HowItWorksPage() {
 
           <div className="mt-12 flex flex-wrap justify-center gap-3">
             <BookButton source="how-it-works-footer" size="lg" />
-            <ButtonLink href="/subjects-pricing" variant="secondary" size="lg">
-              See subjects and pricing
+            <ButtonLink href="/assessment" variant="secondary" size="lg">
+              Take the free assessment
             </ButtonLink>
           </div>
         </Container>

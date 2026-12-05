@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Container, Section, SectionHeading } from "@/components/ui/Layout";
 import { BookButton } from "@/components/site/BookButton";
 
@@ -8,7 +7,7 @@ export function TierSummary() {
       <Container>
         <SectionHeading title="The right subjects. The support they need." lead="English, Maths, Biology, Chemistry and Physics. GCSE tuition that fits around the school week." align="center" />
         <div className="mt-7 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:justify-center">
-          {["English", "Maths", "Biology", "Chemistry", "Physics"].map((name) => <Link key={name} href={`/subjects-pricing#subject-${name.toLowerCase()}`} className="rounded-full border border-brand-200 px-4 py-3 text-center text-base font-semibold text-brand-950 transition-colors hover:bg-brand-50">{name} <span aria-hidden="true">↗</span></Link>)}
+          {["English", "Maths", "Biology", "Chemistry", "Physics"].map((name) => <span key={name} className="rounded-full border border-brand-200 px-4 py-3 text-center text-base font-semibold text-brand-950">{name}</span>)}
         </div>
         <div className="mx-auto mt-8 max-w-3xl rounded-3xl bg-brand-50 p-6 sm:p-10">
           <h3 className="text-2xl font-bold text-brand-950 sm:text-3xl">Personal support. Limited places.</h3>

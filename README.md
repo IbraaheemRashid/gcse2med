@@ -23,10 +23,10 @@ configure before going live.
 | --- | --- |
 | `/` | Hero, methodology, assessment callout, delivery, tiers, mistake bank, reviews |
 | `/how-it-works` | Diagnose → Expose → Action → Review, in depth |
-| `/subjects-pricing` | Subjects, tiers in full, monthly/annual price explorer, FAQs |
-| `/assessment` | Subject picker |
+| `/assessment` | Subject picker (`/subjects-pricing` was removed and redirects here) |
 | `/assessment/[subject]/[level]` | The quiz itself — one static page per question bank |
-| `/resources` | Materials, tracking, and the mistake bank explained |
+| `/resources` | Free revision tools and downloads, by subject |
+| `app/resources/_past-paper-tracker` | Archived: not routed until the backend exists; `/resources/past-paper-tracker` redirects to `/resources` |
 | `/about`, `/contact`, `/book` | |
 | `/privacy`, `/terms`, `/guarantee-terms` | Drafts — see "Before launch" |
 

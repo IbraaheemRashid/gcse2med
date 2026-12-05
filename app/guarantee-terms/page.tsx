@@ -27,7 +27,7 @@ export default function GuaranteeTermsPage() {
       intro={
         <p>
           The {excellence.guarantee} is included with the{" "}
-          <Link href="/subjects-pricing#excellence">Excellence tier</Link>. Because it is
+          <Link href="/how-it-works">Excellence tier</Link>. Because it is
           a promise about an exam result, it comes with conditions &mdash; and we would
           rather you read them before enrolling than after.
         </p>

@@ -1,3 +1,8 @@
+// ARCHIVED: the leading underscore makes this a private folder, so Next.js does
+// not route it. /resources/past-paper-tracker redirects to /resources (see
+// next.config.ts). To bring it back once the backend exists, rename the folder
+// to `past-paper-tracker`, remove that redirect, and re-add the links on
+// /resources, /resources/[subject] and in app/sitemap.ts.
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ButtonLink } from "@/components/ui/Button";

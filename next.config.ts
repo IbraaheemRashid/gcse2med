@@ -2,8 +2,19 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   async redirects() { return [
   {
+    "source": "/subjects-pricing",
+    "destination": "/assessment",
+    "permanent": true
+  },
+  {
+    // Tracker archived until the backend exists; code kept in app/resources/_past-paper-tracker.
+    "source": "/resources/past-paper-tracker",
+    "destination": "/resources",
+    "permanent": false
+  },
+  {
     "source": "/resources/tools/past-paper-tracker.html",
-    "destination": "/resources/past-paper-tracker",
+    "destination": "/resources",
     "permanent": false
   },
   {

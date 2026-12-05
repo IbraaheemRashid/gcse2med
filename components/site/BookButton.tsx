@@ -14,7 +14,7 @@ export function BookButton({ source, children, ...rest }: Props) {
   const booking = useBooking();
   return (
     <Button onClick={() => booking.open(source)} {...rest}>
-      {children ?? "Book a free consultation"}
+      {children ?? "Let’s have a chat"}
     </Button>
   );
 }

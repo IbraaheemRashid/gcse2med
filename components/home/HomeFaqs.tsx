@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Container, Section, SectionHeading } from "@/components/ui/Layout";
-import { Faqs } from "@/components/ui/Faqs";
+import { Faqs, FaqJsonLd } from "@/components/ui/Faqs";
 import { pricingFaqs, assessmentFaqs } from "@/content/faqs";
 
 /**
@@ -10,7 +10,7 @@ import { pricingFaqs, assessmentFaqs } from "@/content/faqs";
  * FinalCta follows this section.
  *
  * Selected by question rather than by slicing the arrays: the full lists live
- * on /subjects-pricing and /assessment, and reordering them there should not
+ * in content/faqs.ts and on /assessment, and reordering them there should not
  * silently change what the homepage asks.
  */
 const WANTED = [
@@ -45,13 +45,6 @@ export function HomeFaqs() {
           <p className="mt-8 text-center text-sm text-ink-600">
             More on{" "}
             <Link
-              href="/subjects-pricing#pricing"
-              className="font-semibold text-brand-700 underline underline-offset-4"
-            >
-              pricing
-            </Link>{" "}
-            and{" "}
-            <Link
               href="/assessment"
               className="font-semibold text-brand-700 underline underline-offset-4"
             >
@@ -61,10 +54,10 @@ export function HomeFaqs() {
           </p>
         </div>
 
-        {/* Deliberately no FaqJsonLd here. /subjects-pricing already emits
-            FAQPage markup for the whole of pricingFaqs, and five of the six
-            below come from that list — repeating them on a second URL is
-            duplicate structured data, not extra coverage. */}
+        {/* The old /subjects-pricing page used to carry FAQPage markup for
+            pricingFaqs. With that page gone, the homepage is the only place
+            these answers appear, so it carries the markup now. */}
+        <FaqJsonLd items={items} />
       </Container>
     </Section>
   );

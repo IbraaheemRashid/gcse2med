@@ -36,9 +36,9 @@ export function Reviews() {
           eyebrow="What families say"
           title="A little support. A real difference."
           lead={
-            hasTrustpilot || trustpilotUrl
+            hasTrustpilot || reviews.length === 0
               ? "Read feedback from our families on Trustpilot."
-              : "Messages from parents and students about our tuition and live revision sessions. Excerpts in their own words."
+              : "Messages from parents and students about our tuition and live revision sessions, in their own words. Every verified review is on Trustpilot."
           }
           align="center"
         />

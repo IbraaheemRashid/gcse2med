@@ -109,7 +109,7 @@ export const reviews: Review[] = [
 ];
 
 /** Optional link to the business profile when available. */
-export const trustpilotUrl = "";
+export const trustpilotUrl = "https://uk.trustpilot.com/review/gcse2med.com";
 
 /**
  * Trustpilot business unit ID. Set this and the live Trustpilot widget replaces

@@ -6,6 +6,7 @@ import { Reviews } from "@/components/home/Reviews";
 import { Methodology } from "@/components/home/Methodology";
 import { IntroVideo } from "@/components/home/IntroVideo";
 import { TierSummary } from "@/components/home/TierSummary";
+import { FreeResources } from "@/components/home/FreeResources";
 import { HomeFaqs } from "@/components/home/HomeFaqs";
 import { FinalCta } from "@/components/home/FinalCta";
 import { site } from "@/content/site";
@@ -22,6 +23,7 @@ export default function HomePage() {
       <ExamCountdown />
       <Reviews />
       <TierSummary />
+      <FreeResources />
       <IntroVideo />
       <Methodology />
       <FounderClass />

@@ -32,7 +32,7 @@ export default function TermsPage() {
           We provide online small-group tuition in GCSE Biology, Chemistry,
           Physics, Maths and English. Each tier includes a weekly one-hour lesson per subject and
           the resources set out on our{" "}
-          <Link href="/subjects-pricing">subjects and pricing page</Link>.
+          <Link href="/how-it-works">how it works page</Link>.
         </p>
         <p>
           Group sizes are capped at eight students on Essential, six on Success and four

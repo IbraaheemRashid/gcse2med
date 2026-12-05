@@ -30,7 +30,7 @@ export default async function SubjectResources({params}: Props) {
         <ButtonLink href={maths ? "/resources/maths/question-generator" : "/resources/" + subject + "/flashcards"} variant="accent" className="mt-6">{maths ? "Create a question sheet →" : "Open flashcards →"}</ButtonLink>
         <p className="mt-4 text-sm text-white/85">Saved work stays in this browser. Back up anything you want to keep before changing devices or clearing browser data.</p>
       </div>
-      <div className="mt-6 flex flex-wrap gap-5"><Link href="/resources/past-paper-tracker" className="font-semibold text-brand-700 underline">Open past paper tracker</Link><Link href={"/assessment/" + subject + "/gcse"} className="font-semibold text-brand-700 underline">Take a free assessment</Link></div>
+      <div className="mt-6 flex flex-wrap gap-5"><Link href={"/assessment/" + subject + "/gcse"} className="font-semibold text-brand-700 underline">Take a free assessment</Link></div>
     </Container></Section>
     <ResourceDownloads subject={subject}/>
   </>;
