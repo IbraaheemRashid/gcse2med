@@ -3,7 +3,11 @@
 Marketing site and free self-marking assessment for GCSE2MED — small-group GCSE
 and A-level tuition in Biology, Chemistry, Physics and Maths.
 
-Built with Next.js 16 (App Router), TypeScript and Tailwind v4. Deploys to Vercel.
+Built with Next.js 16 (App Router), TypeScript and Tailwind v4. Deploys to Vercel:
+every push to `main` goes live automatically; other branches get preview links.
+
+**Not a developer?** See [docs/EDITING-GUIDE.md](docs/EDITING-GUIDE.md) for
+changing the site from the GitHub website.
 
 ```bash
 npm install
