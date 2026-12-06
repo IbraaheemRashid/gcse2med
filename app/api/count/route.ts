@@ -8,7 +8,11 @@ const stages = new Set(["start", "finish"]);
 const subjects = new Set(["biology", "chemistry", "physics", "maths"]);
 
 // Web app that adds one to the day's total (see scripts/assessment-count.gs).
-const countUrl = process.env.ASSESSMENT_COUNT_URL ?? "";
+// The built-in link is only used on the live site, so local runs count nothing.
+const liveCountUrl =
+  "https://script.google.com/macros/s/AKfycbz2mS1HmE5TNANlMhPUMuQ-KIuclTpt9-OXHt3Rz0wqMdp4GUGVr6HIOx0BbRc1dPkQ/exec";
+const countUrl =
+  process.env.ASSESSMENT_COUNT_URL || (process.env.VERCEL_ENV === "production" ? liveCountUrl : "");
 
 const empty = (status: number) => new NextResponse(null, { status });
 

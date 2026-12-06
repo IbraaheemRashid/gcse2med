@@ -3,6 +3,11 @@
 // Deploy as a web app (execute as the owner, access: anyone) and give the website
 // the /exec link as ASSESSMENT_COUNT_URL.
 
+/**
+ * Limits the script's permission to this one spreadsheet.
+ * @OnlyCurrentDoc
+ */
+
 var TAB = 'Daily totals';
 var SUBJECTS = ['biology', 'chemistry', 'physics', 'maths'];
 
