@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { countAssessment } from "@/lib/count";
 import { createToolEnvironment } from "@/lib/learning-tool-runtime";
 import { trackAssessmentComplete, trackAssessmentStart } from "@/lib/track";
 import { learningToolStyles } from "./learning-tool-styles";
@@ -18,8 +19,8 @@ export function StudyTool({ id }: { id: string }) {
     const url=`/learning-tools/${id}.js`;
     const onAssessment=(event: Event) => {
       const { stage, subject } = (event as CustomEvent<{ stage: string; subject: string }>).detail;
-      if(stage==="start") trackAssessmentStart(subject);
-      if(stage==="finish") trackAssessmentComplete(subject);
+      if(stage==="start") { countAssessment(stage,subject); trackAssessmentStart(subject); }
+      if(stage==="finish") { countAssessment(stage,subject); trackAssessmentComplete(subject); }
     };
     window.addEventListener("g2m:assessment",onAssessment);
     import(/* webpackIgnore: true */ url).then((tool: ToolModule) => {

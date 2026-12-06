@@ -65,6 +65,12 @@ export default function PrivacyPage() {
             which collects the name, email address and time slot you give it.
           </li>
           <li>
+            <strong>Assessment totals.</strong> We count how many assessments are started and
+            finished in each subject each day, in a Google spreadsheet. The count holds only the
+            date, subject and totals. It uses no cookie, says nothing about who you are and is
+            not shared with Meta.
+          </li>
+          <li>
             <strong>Website visits.</strong> We collect aggregate page-view statistics.
             If you allow advertising cookies, we also share page visits with Meta, and tell it
             when an assessment is started or finished and when a consultation request is sent.
