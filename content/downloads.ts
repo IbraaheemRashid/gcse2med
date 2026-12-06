@@ -4,21 +4,24 @@ export const downloads = [
     "title": "Biology specification checklist",
     "detail": "AQA 8461; Edexcel and OCR differences flagged",
     "href": "/resources/biology-checklist.pdf",
-    "subject": "biology"
+    "subject": "biology",
+    "pages": 9
   },
   {
     "category": "Checklists",
     "title": "Chemistry specification checklist",
     "detail": "AQA 8462; Edexcel and OCR differences flagged",
     "href": "/resources/chemistry-checklist.pdf",
-    "subject": "chemistry"
+    "subject": "chemistry",
+    "pages": 8
   },
   {
     "category": "Checklists",
     "title": "Physics specification checklist",
     "detail": "AQA 8463; Edexcel and OCR differences flagged",
     "href": "/resources/physics-checklist.pdf",
-    "subject": "physics"
+    "subject": "physics",
+    "pages": 8
   },
   {
     "category": "Summary sheets",
