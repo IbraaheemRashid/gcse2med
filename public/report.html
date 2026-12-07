@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Report</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:#1e293b;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  main{max-width:640px;margin:0 auto;padding:28px 20px 48px}
+  h1{font-size:24px;margin:0;color:#162254}
+  h2{font-size:17px;margin:26px 0 6px;color:#162254}
+  p{margin:8px 0}
+  .date{color:#64748b;margin:2px 0 18px}
+  table{width:100%;border-collapse:collapse;margin:8px 0}
+  th,td{text-align:left;padding:7px 0;border-bottom:1px solid #d7dfea}
+  th{font-size:13px;color:#64748b;font-weight:600}
+  th+th,td+td{text-align:right;width:84px;padding-left:10px}
+  ul{margin:8px 0;padding-left:20px}
+  li{margin:4px 0}
+  .next{margin-top:26px;color:#64748b}
+  input,button{font:inherit;padding:10px 12px;border:1px solid #cbd5e1;border-radius:4px}
+  input{width:100%;margin:10px 0}
+  button{background:#2456eb;border-color:#2456eb;color:#fff;cursor:pointer}
+  @media print{@page{size:A4;margin:12mm}body{font-size:12.5px}main{padding:0;max-width:none}h2{margin-top:14px;break-after:avoid}table{break-inside:avoid}th,td{padding-top:4px;padding-bottom:4px}}
+</style>
+</head>
+<body><main id="report">
+<h1>Report</h1>
+<p>This page is private. Open it from the link you were sent, or paste the code.</p>
+<form id="unlock">
+  <input id="code" type="password" autocomplete="off" aria-label="Code" placeholder="Code">
+  <button type="submit">Open</button>
+  <p id="message" role="status"></p>
+</form>
+</main>
+<script>
+(() => {
+  const box = {"s":"Cm7fWpZjQavVVQBZFX8Idg==","v":"Uc1FRX2zK0Qe15eE","d":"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","n":600000};
+  const bytes = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+  const say = (text) => { const m = document.getElementById("message"); if (m) m.textContent = text; };
+
+  async function open(code) {
+    say("Opening...");
+    try {
+      const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(code), "PBKDF2", false, ["deriveKey"]);
+      const aes = await crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt: bytes(box.s), iterations: box.n, hash: "SHA-256" },
+        base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+      const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(box.v) }, aes, bytes(box.d));
+      document.getElementById("report").innerHTML = new TextDecoder().decode(plain);
+      document.title = "GCSE2MED ads report";
+    } catch {
+      say("That code did not work.");
+    }
+  }
+
+  document.getElementById("unlock").addEventListener("submit", (event) => {
+    event.preventDefault();
+    open(document.getElementById("code").value.trim());
+  });
+  const fromLink = () => { if (location.hash.length > 1) open(decodeURIComponent(location.hash.slice(1))); };
+  window.addEventListener("hashchange", fromLink);
+  fromLink();
+})();
+</script>
+</body></html>
