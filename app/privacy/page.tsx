@@ -58,7 +58,10 @@ export default function PrivacyPage() {
           </li>
           <li>
             <strong>Enquiries.</strong> Name, email address, optional phone number, the
-            subject you are interested in, and the message you send us.
+            subject you are interested in, and the message you send us. A consultation
+            request also tells us how you reached the site, for example from one of our
+            adverts, where your browser makes that known. Nothing is saved on your device
+            to do this.
           </li>
           <li>
             <strong>Consultation bookings.</strong> Handled by our scheduling provider,

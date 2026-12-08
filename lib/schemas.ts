@@ -40,6 +40,8 @@ export const contactSchema = z.object({
     .regex(/^[+()\d\s.\-]+$/, "Please enter a valid phone number")
     .refine(value => value.replace(/\D/g, "").length >= 7, "Please enter a valid phone number"),
   consultation: z.boolean().default(false),
+  /** How the visit reached the site. A bad value must never block a request. */
+  cameFrom: z.string().trim().max(120).optional().catch(undefined),
   subject: z.string().trim().max(120).optional(),
   message: z.string().trim().min(10, "Please tell us a little more").max(4000),
   marketingConsent: z.boolean().optional(),

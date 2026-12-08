@@ -32,7 +32,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const { name, email, phone, subject, message, consultation, marketingConsent, turnstileToken, website } =
+  const { name, email, phone, subject, message, consultation, cameFrom, marketingConsent, turnstileToken, website } =
     parsed.data;
 
   // Honeypot: silently accept so a bot gets no signal that it was caught.
@@ -53,6 +53,7 @@ export async function POST(request: Request) {
       "Subject of interest": subject || "—",
       Message: message,
       "Marketing consent": marketingConsent ? "yes" : "no",
+      ...(consultation ? { "Came from": cameFrom || "Unknown" } : {}),
     }),
     replyTo: email,
   };

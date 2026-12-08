@@ -8,6 +8,7 @@ import { Turnstile } from "@/components/site/Turnstile";
 import { site } from "@/content/site";
 import { subjects, levels } from "@/content/subjects";
 import { trackBookingLead } from "@/lib/track";
+import { cameFrom } from "@/lib/came-from";
 
 const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
 
@@ -42,6 +43,7 @@ export function ContactForm({ consultation = false }: { consultation?: boolean }
           email: String(form.get("email") ?? ""),
           phone: String(form.get("phone") ?? ""),
           consultation,
+          cameFrom: consultation ? cameFrom : undefined,
           subject: String(form.get("subject") ?? "") || undefined,
           message: consultation ? `Consultation request (not confirmed). Preferred date: ${form.get("preferredDate") || "Flexible"}. Preferred time (UK): ${form.get("preferredTime") || "Flexible"}.\n${form.get("message") || "Please contact me to arrange a consultation."}` : String(form.get("message") ?? ""),
           marketingConsent: form.get("marketingConsent") === "on",
