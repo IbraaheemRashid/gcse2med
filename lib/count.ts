@@ -1,10 +1,12 @@
+import { cameFrom, countLabel } from "@/lib/came-from";
+
 // Anonymous tally for every visitor, separate from the consent-gated Meta Pixel.
 // Sends no cookie and nothing that identifies anyone.
 export function countAssessment(stage: "start" | "finish", subject: string) {
   fetch("/api/count", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ stage, subject }),
+    body: JSON.stringify({ stage, subject, source: countLabel(cameFrom) }),
     credentials: "omit",
     keepalive: true,
   }).catch(() => {

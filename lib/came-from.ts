@@ -1,6 +1,6 @@
 /**
- * Works out how this visit reached the site, so a consultation request can say
- * which ad or website it came from.
+ * Works out how this visit reached the site, so a consultation request or the
+ * assessment count can say which ad or website it came from.
  *
  * Held in page memory only: no cookie and nothing saved on the device. It is
  * read once, from the first page of the visit, and is lost on a reload.
@@ -44,6 +44,26 @@ export function describeArrival(search: string, referrer: string, ownHost: strin
   if (host === "facebook.com") return "Facebook";
   if (host === "instagram.com") return "Instagram";
   return host.slice(0, 80);
+}
+
+// The only labels the assessment count accepts, so the count sheet cannot be
+// filled with campaign names, website addresses or made-up text.
+const countLabels = new Set([
+  ...Object.values(adNames).map((name) => `Facebook/Instagram ad: ${name}`),
+  "Facebook/Instagram free assessment ad (can't tell which one)",
+  "Another Facebook/Instagram ad",
+  "A Facebook or Instagram link",
+  "Google",
+  "Facebook",
+  "Instagram",
+  "Another website or link",
+  "Unknown",
+]);
+
+export function countLabel(arrival: string | undefined): string {
+  if (!arrival) return "Unknown";
+  if (countLabels.has(arrival)) return arrival;
+  return arrival.startsWith("Facebook/Instagram ad") ? "Another Facebook/Instagram ad" : "Another website or link";
 }
 
 /** Evaluated when the first page loads, before any in-site navigation. */

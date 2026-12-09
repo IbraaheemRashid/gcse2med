@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
+import { countLabel } from "@/lib/came-from";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 
-// Tallies assessments started and finished for every visitor. Only the stage and
-// subject are passed on: no cookie, IP address, answers or score. Nothing here
-// goes to Meta.
+// Tallies assessments started and finished for every visitor. Only the stage,
+// subject and a fixed label for how the visit arrived are passed on: no cookie,
+// IP address, answers or score. Nothing here goes to Meta.
 const stages = new Set(["start", "finish"]);
 const subjects = new Set(["biology", "chemistry", "physics", "maths"]);
 
@@ -22,9 +23,10 @@ export async function POST(request: Request) {
 
   if (!rateLimit(`count:${clientIp(request)}`, { limit: 30, windowMs: 60_000 }).allowed) return empty(429);
 
-  const body = (await request.json().catch(() => null)) as { stage?: unknown; subject?: unknown } | null;
+  const body = (await request.json().catch(() => null)) as { stage?: unknown; subject?: unknown; source?: unknown } | null;
   const stage = String(body?.stage);
   const subject = String(body?.subject);
+  const source = countLabel(typeof body?.source === "string" ? body.source : undefined);
   if (!stages.has(stage) || !subjects.has(subject)) return empty(400);
 
   if (countUrl) {
@@ -32,7 +34,7 @@ export async function POST(request: Request) {
       const response = await fetch(countUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ stage, subject }),
+        body: JSON.stringify({ stage, subject, source }),
         signal: AbortSignal.timeout(8000),
       });
       if (!response.ok) console.error("[count] not recorded:", response.status);
