@@ -10,6 +10,8 @@
 const adNames: Record<string, string> = {
   gta_game: "Game Can Wait (GTA)",
   drop_controller: "Drop The Controller",
+  final_chance: "Final Chance",
+  first_session: "First Session Free",
 };
 
 const clean = (value: string | null) =>
