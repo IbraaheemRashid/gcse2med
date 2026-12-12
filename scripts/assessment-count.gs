@@ -2,6 +2,12 @@
 // own spreadsheet, away from the leads: anyone with the web app link can call it.
 // Deploy as a web app (execute as the owner, access: anyone) and give the website
 // the /exec link as ASSESSMENT_COUNT_URL.
+//
+// Three tabs, all filled in by the website:
+//   Daily totals   one row per day and subject: assessments started and finished
+//   By ad          one row per day and "came from" label: assessments started and finished
+//   Consultations  one row per day and "came from" label: times the request form was
+//                  opened and requests sent
 
 /**
  * Limits the script's permission to this one spreadsheet.
@@ -10,27 +16,33 @@
 
 var TAB = 'Daily totals';
 var AD_TAB = 'By ad';
+var CONSULT_TAB = 'Consultations';
 var SUBJECTS = ['biology', 'chemistry', 'physics', 'maths'];
 // A short label starting with a letter, so it can never be read as a formula.
 var SOURCE = /^[A-Za-z][A-Za-z0-9 ()\/':-]{0,69}$/;
 
 function setup() {
-  tab(AD_TAB, 'Came from');
-  return tab(TAB, 'Subject');
+  tab(AD_TAB, 'Came from', 'Started', 'Finished');
+  return tab(TAB, 'Subject', 'Started', 'Finished');
 }
 
-function tab(name, second) {
+function setupConsultations() {
+  return tab(CONSULT_TAB, 'Came from', 'Opened the form', 'Sent a request');
+}
+
+function tab(name, second, third, fourth) {
   var book = SpreadsheetApp.getActiveSpreadsheet();
   var sheet = book.getSheetByName(name) || book.insertSheet(name);
   if (sheet.getLastRow() === 0) {
-    sheet.appendRow(['Date (UK)', second, 'Started', 'Finished']);
+    sheet.appendRow(['Date (UK)', second, third, fourth]);
     sheet.getRange('A1:D1').setFontWeight('bold');
     sheet.setFrozenRows(1);
   }
   return sheet;
 }
 
-function addOne(sheet, day, label, stage) {
+// Adds one to the first (column C) or second (column D) count of the day's row for this label.
+function addOne(sheet, day, label, first) {
   var rows = sheet.getDataRange().getDisplayValues();
   var row = 0;
   for (var i = rows.length - 1; i > 0; i--) {
@@ -44,7 +56,7 @@ function addOne(sheet, day, label, stage) {
     sheet.appendRow(["'" + day, label, 0, 0]);
     row = sheet.getLastRow();
   }
-  var cell = sheet.getRange(row, stage === 'start' ? 3 : 4);
+  var cell = sheet.getRange(row, first ? 3 : 4);
   cell.setValue(Number(cell.getValue()) + 1);
 }
 
@@ -55,18 +67,21 @@ function doPost(e) {
   } catch (err) {
     return reply('ignored');
   }
-  if (SUBJECTS.indexOf(data.subject) === -1 || (data.stage !== 'start' && data.stage !== 'finish')) {
-    return reply('ignored');
-  }
+  var consultation = data.stage === 'consult-open' || data.stage === 'consult-sent';
+  var assessment = SUBJECTS.indexOf(data.subject) !== -1 && (data.stage === 'start' || data.stage === 'finish');
+  if (!consultation && !assessment) return reply('ignored');
+  var source = typeof data.source === 'string' && SOURCE.test(data.source) ? data.source : null;
 
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
     var day = Utilities.formatDate(new Date(), 'Europe/London', 'yyyy-MM-dd');
-    var subject = data.subject.charAt(0).toUpperCase() + data.subject.slice(1);
-    addOne(setup(), day, subject, data.stage);
-    if (typeof data.source === 'string' && SOURCE.test(data.source)) {
-      addOne(tab(AD_TAB, 'Came from'), day, data.source, data.stage);
+    if (consultation) {
+      addOne(setupConsultations(), day, source || 'Unknown', data.stage === 'consult-open');
+    } else {
+      var subject = data.subject.charAt(0).toUpperCase() + data.subject.slice(1);
+      addOne(setup(), day, subject, data.stage === 'start');
+      if (source) addOne(tab(AD_TAB, 'Came from', 'Started', 'Finished'), day, source, data.stage === 'start');
     }
   } finally {
     lock.releaseLock();

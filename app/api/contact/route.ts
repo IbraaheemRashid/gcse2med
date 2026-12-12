@@ -1,6 +1,8 @@
 import { site } from "@/content/site";
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
+import { countLabel } from "@/lib/came-from";
 import { contactSchema } from "@/lib/schemas";
+import { recordCount } from "@/lib/count-server";
 import { recordLead } from "@/lib/supabase";
 import { sendEmail, sendInternalEmail } from "@/lib/email";
 import { internalNotificationEmail } from "@/lib/email-templates";
@@ -67,6 +69,9 @@ export async function POST(request: Request) {
       { status: 502 },
     );
   }
+
+  // Counted for every visitor, whatever their cookie choice. No details are passed on.
+  if (consultation) after(() => recordCount("consult-sent", "site", countLabel(cameFrom)));
 
   await recordLead({
     email,

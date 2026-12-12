@@ -1,12 +1,13 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Field, checkboxClasses, inputClasses } from "@/components/ui/Field";
 import { Turnstile } from "@/components/site/Turnstile";
 import { site } from "@/content/site";
 import { subjects, levels } from "@/content/subjects";
+import { countConsultationOpen } from "@/lib/count";
 import { trackBookingLead } from "@/lib/track";
 import { cameFrom } from "@/lib/came-from";
 
@@ -24,6 +25,11 @@ export function ContactForm({ consultation = false }: { consultation?: boolean }
   const [error, setError] = useState<string | null>(null);
   const [token, setToken] = useState("");
   const [emailFallback, setEmailFallback] = useState(`mailto:${site.email}`);
+
+  // Counts the form being shown, for everyone. Requests that are sent are counted by the server.
+  useEffect(() => {
+    if (consultation) countConsultationOpen();
+  }, [consultation]);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

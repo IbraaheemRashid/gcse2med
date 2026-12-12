@@ -2,7 +2,7 @@ import { cameFrom, countLabel } from "@/lib/came-from";
 
 // Anonymous tally for every visitor, separate from the consent-gated Meta Pixel.
 // Sends no cookie and nothing that identifies anyone.
-export function countAssessment(stage: "start" | "finish", subject: string) {
+function send(stage: string, subject: string) {
   fetch("/api/count", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -10,6 +10,15 @@ export function countAssessment(stage: "start" | "finish", subject: string) {
     credentials: "omit",
     keepalive: true,
   }).catch(() => {
-    // Counting must never get in the way of an assessment.
+    // Counting must never get in the way of an assessment or a booking.
   });
+}
+
+export function countAssessment(stage: "start" | "finish", subject: string) {
+  send(stage, subject);
+}
+
+/** The consultation request form was shown. */
+export function countConsultationOpen() {
+  send("consult-open", "site");
 }
