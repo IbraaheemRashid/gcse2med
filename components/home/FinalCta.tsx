@@ -11,8 +11,8 @@ export function FinalCta() {
             Start with a conversation, not a commitment
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-brand-50">
-            A free 30-minute video call with the founders, student and parent. We will ask where your child is now and
-            what you want by results day &mdash; and if we are not the right fit,
+            A free 10 minute call or WhatsApp with one of the founders. We will ask where your child is now and
+            what you want by results day, and if we are not the right fit,
             we will tell you.
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">

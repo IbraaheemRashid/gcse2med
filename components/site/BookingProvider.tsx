@@ -12,6 +12,7 @@ import {
 import { ContactForm } from "@/components/site/ContactForm";
 import { bookingUrl } from "@/content/site";
 import { Button } from "@/components/ui/Button";
+import { WhatsAppLink } from "@/components/site/WhatsAppLink";
 
 type BookingContextValue = {
   open: (source?: string) => void;
@@ -109,8 +110,9 @@ export function BookingProvider({ children }: { children: ReactNode }) {
                   Let’s have a chat
                 </h2>
                 <p className="mt-1 text-sm text-ink-600">
-                  A free 30-minute video call with the founders, student and parent. We will explore what is going wrong and whether GCSE2MED can help.
+                  A free 10 minute call or WhatsApp with one of the founders. We will find out what is going wrong and whether GCSE2MED can help.
                 </p>
+                <WhatsAppLink className="mt-3" />
               </div>
               <Button
                 ref={closeRef}

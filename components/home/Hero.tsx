@@ -14,8 +14,8 @@ export function Hero() {
    <div><p className="inline-block rounded-full border border-white/30 bg-white/10 px-3 py-2 text-xs font-semibold">Small groups. Personal support.</p>
    <h2 className="mt-4 text-[1.65rem] font-bold leading-tight text-white sm:text-4xl">Find the gaps.<br/>Build understanding.<br/><span className="text-accent-300">Walk into the next exam knowing what to do.</span></h2>
    <p className="mt-4 sm:mt-6">From <strong className="text-2xl">£59 per month</strong></p>
-   <div className="mt-5 flex flex-col gap-3"><ButtonLink href="/assessment" variant="accent" size="lg">Take the free assessment →</ButtonLink><BookButton source="hero" variant="inverse" size="lg">Let’s have a chat</BookButton></div>
-   <p className="mt-4 text-xs text-white/90">No account needed for the assessment. No obligation to enrol.</p>
+   <div className="mt-5 flex flex-col gap-3"><BookButton source="hero" variant="accent" size="lg">Book a free chat →</BookButton><ButtonLink href="/assessment" variant="onDark" size="lg">Take the free assessment</ButtonLink></div>
+   <p className="mt-4 text-xs text-white/90">A free 10 minute call or WhatsApp. No obligation to enrol.</p>
    {trustpilotUrl ? <a href={trustpilotUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-white underline-offset-4 hover:underline"><span aria-hidden="true" className="text-[#00b67a]">★★★★★</span>Read our reviews on Trustpilot</a> : null}</div>
    <Image src="/images/hero-lesson.webp" alt="A student following an online biology lesson at home" width={1536} height={1024} priority sizes="(min-width: 1024px) 46vw, 100vw" className="aspect-[3/2] w-full rounded-3xl object-cover lg:aspect-[4/3] lg:max-h-[360px]"/>
   </div>

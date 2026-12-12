@@ -125,9 +125,14 @@ export function PricingExplorer() {
                     Let’s have a chat
                   </BookButton>
                 ) : (
-                  <p className="rounded-full bg-ink-100 px-5 py-2.5 text-center text-[15px] font-semibold leading-6 text-ink-600">
-                    Closed to new students
-                  </p>
+                  <>
+                    <p className="rounded-full bg-ink-100 px-5 py-2.5 text-center text-[15px] font-semibold leading-6 text-ink-600">
+                      Closed to new students
+                    </p>
+                    <BookButton source={`waitlist-${tier.id}`} variant="secondary" className="w-full">
+                      Ask about the waiting list
+                    </BookButton>
+                  </>
                 )}
                 <ButtonLink
                   href={`#${tier.id}`}

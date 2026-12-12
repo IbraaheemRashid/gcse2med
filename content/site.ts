@@ -15,6 +15,8 @@ export const site = {
   email: "yahiya@gcse2med.com",
   /** Optional — omitted from the UI when blank. */
   phone: "",
+  /** International format, digits only, e.g. 447700900123. The WhatsApp button hides while blank. */
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "",
   socials: {
     instagram: "",
     tiktok: "",
@@ -41,6 +43,7 @@ export const bookingUrl = process.env.NEXT_PUBLIC_BOOKING_URL ?? "";
 export const introVideoUrl = process.env.NEXT_PUBLIC_INTRO_VIDEO_URL ?? "";
 
 export const primaryNav = [
+  { href: "/classes", label: "Classes" },
   { href: "/how-it-works", label: "How it works" },
   { href: "/assessment", label: "Free assessment" },
   { href: "/resources", label: "Resources" },
@@ -49,6 +52,7 @@ export const primaryNav = [
 
 export const footerNav = {
   Learn: [
+    { href: "/classes", label: "Classes" },
     { href: "/how-it-works", label: "How it works" },
     { href: "/resources", label: "Resources" },
     { href: "/assessment", label: "Free assessment" },

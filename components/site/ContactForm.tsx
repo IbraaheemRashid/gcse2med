@@ -37,7 +37,9 @@ export function ContactForm({ consultation = false }: { consultation?: boolean }
     setError(null);
 
     const form = new FormData(event.currentTarget);
-    const emailBody = `Name: ${form.get("name")}\nEmail: ${form.get("email")}\nPhone: ${form.get("phone") || "Not provided"}\nSubject: ${form.get("subject") || "Not sure yet"}\n${consultation ? `Preferred day: ${form.get("preferredDate") || "Flexible"}\nPreferred time (UK): ${form.get("preferredTime") || "Flexible"}\n` : ""}${form.get("message") || "Please contact me to arrange a chat."}`;
+    const yearGroup = String(form.get("yearGroup") ?? "");
+    const bestTime = String(form.get("bestTime") ?? "") || "Any time";
+    const emailBody = `Name: ${form.get("name")}\nEmail: ${form.get("email")}\nPhone: ${form.get("phone") || "Not provided"}\nSubject: ${form.get("subject") || "Not sure yet"}\n${consultation ? `Year group: ${yearGroup}\nBest time to call: ${bestTime}\n` : ""}${form.get("message") || "Please contact me to arrange a chat."}`;
     setEmailFallback(`mailto:${site.email}?subject=${encodeURIComponent(consultation ? "Free chat request" : "Website enquiry")}&body=${encodeURIComponent(emailBody)}`);
 
     try {
@@ -51,7 +53,7 @@ export function ContactForm({ consultation = false }: { consultation?: boolean }
           consultation,
           cameFrom: consultation ? cameFrom : undefined,
           subject: String(form.get("subject") ?? "") || undefined,
-          message: consultation ? `Chat request (not confirmed). Preferred date: ${form.get("preferredDate") || "Flexible"}. Preferred time (UK): ${form.get("preferredTime") || "Flexible"}.\n${form.get("message") || "Please contact me to arrange a chat."}` : String(form.get("message") ?? ""),
+          message: consultation ? `Chat request (not confirmed). Year group: ${yearGroup}. Best time to call: ${bestTime}.\n${form.get("message") || "Please contact me to arrange a chat."}` : String(form.get("message") ?? ""),
           marketingConsent: form.get("marketingConsent") === "on",
           website: String(form.get("website") ?? ""),
           turnstileToken: token || undefined,
@@ -85,9 +87,8 @@ export function ContactForm({ consultation = false }: { consultation?: boolean }
       onSubmit={onSubmit}
       className="rounded-card border border-ink-200 bg-white p-6 shadow-card sm:p-8"
     >
-      {consultation ? <p className="mb-5 text-sm text-ink-600">Choose a preferred day and time, or leave them blank if you’re flexible. Times are UK time. We’ll contact you to confirm availability.</p> : null}
+      {consultation ? <p className="mb-5 text-sm text-ink-600">Four quick details and we’ll call or WhatsApp you to fix a time. It takes about 10 minutes and there is no obligation.</p> : null}
       <div className="grid gap-5 sm:grid-cols-2">
-        {consultation ? <><Field label="Preferred day" optional><input type="date" name="preferredDate" min={new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date())} className={inputClasses}/></Field><Field label="Preferred time (UK)" optional><input type="time" name="preferredTime" className={inputClasses}/></Field></> : null}
         <Field label="Your name" className="sm:col-span-1">
           <input name="name" required autoComplete="name" className={inputClasses} />
         </Field>
@@ -106,6 +107,19 @@ export function ContactForm({ consultation = false }: { consultation?: boolean }
           <input name="phone" required minLength={7} maxLength={40} type="tel" autoComplete="tel" className={inputClasses} />
         </Field>
 
+        {consultation ? (
+          <Field label="Your child’s year" className="sm:col-span-1">
+            <select name="yearGroup" required defaultValue="" className={inputClasses}>
+              <option value="" disabled>Choose a year</option>
+              <option value="Year 9">Year 9</option>
+              <option value="Year 10">Year 10</option>
+              <option value="Year 11">Year 11</option>
+              <option value="Resitting">Resitting</option>
+              <option value="Other">Other</option>
+            </select>
+          </Field>
+        ) : null}
+
         <Field label="Subject of interest" optional className="sm:col-span-1">
           <select name="subject" defaultValue="" className={inputClasses}>
             <option value="">Not sure yet</option>
@@ -117,15 +131,27 @@ export function ContactForm({ consultation = false }: { consultation?: boolean }
           </select>
         </Field>
 
-        <Field label="How can we help?" className="sm:col-span-2">
-          <textarea
-            name="message"
-            required={!consultation}
-            rows={5}
-            className={inputClasses}
-            placeholder="Which year group is your child in, and what are you finding hardest at the moment?"
-          />
-        </Field>
+        {consultation ? (
+          <Field label="Best time to call (UK)" optional className="sm:col-span-1">
+            <select name="bestTime" defaultValue="" className={inputClasses}>
+              <option value="">Any time</option>
+              <option value="Weekday daytime">Weekday daytime</option>
+              <option value="Weekday after school (4 to 6pm)">Weekday after school (4 to 6pm)</option>
+              <option value="Weekday evening (6 to 9pm)">Weekday evening (6 to 9pm)</option>
+              <option value="Weekend">Weekend</option>
+            </select>
+          </Field>
+        ) : (
+          <Field label="How can we help?" className="sm:col-span-2">
+            <textarea
+              name="message"
+              required
+              rows={5}
+              className={inputClasses}
+              placeholder="Which year group is your child in, and what are you finding hardest at the moment?"
+            />
+          </Field>
+        )}
       </div>
 
       {/* Honeypot — hidden from people, irresistible to bots. */}
