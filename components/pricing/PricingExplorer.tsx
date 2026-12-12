@@ -122,7 +122,7 @@ export function PricingExplorer() {
                     variant={tier.featured ? "primary" : "secondary"}
                     className="w-full"
                   >
-                    Book a free consultation
+                    Let’s have a chat
                   </BookButton>
                 ) : (
                   <p className="rounded-full bg-ink-100 px-5 py-2.5 text-center text-[15px] font-semibold leading-6 text-ink-600">

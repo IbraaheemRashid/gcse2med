@@ -106,7 +106,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
             <div className="flex items-start justify-between gap-4 border-b border-ink-200 px-6 py-4">
               <div>
                 <h2 id="booking-dialog-title" className="text-lg font-bold">
-                  Book your free consultation
+                  Let’s have a chat
                 </h2>
                 <p className="mt-1 text-sm text-ink-600">
                   A free 30-minute video call with the founders, student and parent. We will explore what is going wrong and whether GCSE2MED can help.
@@ -128,7 +128,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
               {bookingUrl ? (
                 <iframe
                   src={bookingUrl}
-                  title="Consultation booking calendar"
+                  title="Chat booking calendar"
                   className="h-[70vh] w-full border-0 sm:h-[620px]"
                   loading="lazy"
                 />

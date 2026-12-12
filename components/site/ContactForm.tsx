@@ -37,8 +37,8 @@ export function ContactForm({ consultation = false }: { consultation?: boolean }
     setError(null);
 
     const form = new FormData(event.currentTarget);
-    const emailBody = `Name: ${form.get("name")}\nEmail: ${form.get("email")}\nPhone: ${form.get("phone") || "Not provided"}\nSubject: ${form.get("subject") || "Not sure yet"}\n${consultation ? `Preferred day: ${form.get("preferredDate") || "Flexible"}\nPreferred time (UK): ${form.get("preferredTime") || "Flexible"}\n` : ""}${form.get("message") || "Please contact me to arrange a consultation."}`;
-    setEmailFallback(`mailto:${site.email}?subject=${encodeURIComponent(consultation ? "Free consultation request" : "Website enquiry")}&body=${encodeURIComponent(emailBody)}`);
+    const emailBody = `Name: ${form.get("name")}\nEmail: ${form.get("email")}\nPhone: ${form.get("phone") || "Not provided"}\nSubject: ${form.get("subject") || "Not sure yet"}\n${consultation ? `Preferred day: ${form.get("preferredDate") || "Flexible"}\nPreferred time (UK): ${form.get("preferredTime") || "Flexible"}\n` : ""}${form.get("message") || "Please contact me to arrange a chat."}`;
+    setEmailFallback(`mailto:${site.email}?subject=${encodeURIComponent(consultation ? "Free chat request" : "Website enquiry")}&body=${encodeURIComponent(emailBody)}`);
 
     try {
       const response = await fetch("/api/contact", {
@@ -51,7 +51,7 @@ export function ContactForm({ consultation = false }: { consultation?: boolean }
           consultation,
           cameFrom: consultation ? cameFrom : undefined,
           subject: String(form.get("subject") ?? "") || undefined,
-          message: consultation ? `Consultation request (not confirmed). Preferred date: ${form.get("preferredDate") || "Flexible"}. Preferred time (UK): ${form.get("preferredTime") || "Flexible"}.\n${form.get("message") || "Please contact me to arrange a consultation."}` : String(form.get("message") ?? ""),
+          message: consultation ? `Chat request (not confirmed). Preferred date: ${form.get("preferredDate") || "Flexible"}. Preferred time (UK): ${form.get("preferredTime") || "Flexible"}.\n${form.get("message") || "Please contact me to arrange a chat."}` : String(form.get("message") ?? ""),
           marketingConsent: form.get("marketingConsent") === "on",
           website: String(form.get("website") ?? ""),
           turnstileToken: token || undefined,
@@ -72,7 +72,7 @@ export function ContactForm({ consultation = false }: { consultation?: boolean }
   if (status === "sent") {
     return (
       <div className="rounded-card border border-emerald-200 bg-emerald-50 p-8">
-        <h2 className="text-xl font-bold text-emerald-900">{consultation ? "Consultation request sent" : "Message sent"}</h2>
+        <h2 className="text-xl font-bold text-emerald-900">{consultation ? "Chat request sent" : "Message sent"}</h2>
         <p className="mt-3 text-[15px] leading-relaxed text-emerald-800">
           Thank you — we’ll be in touch using the contact details you provided. {consultation ? "Your preferred time is a request; we’ll confirm an appointment with you." : "We look forward to hearing more about your child."}
         </p>
@@ -157,7 +157,7 @@ export function ContactForm({ consultation = false }: { consultation?: boolean }
       ) : null}
 
       <Button type="submit" size="lg" className="mt-6" disabled={status === "sending"}>
-        {status === "sending" ? "Sending…" : consultation ? "Request a consultation" : "Send message"}
+        {status === "sending" ? "Sending…" : consultation ? "Request a chat" : "Send message"}
       </Button>
 
       <p className="mt-4 text-xs leading-relaxed text-ink-500">

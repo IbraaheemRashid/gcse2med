@@ -9,10 +9,10 @@ export const pricingFaqs: Faq[] = [
   {
     question: "Can we change tier or subject later?",
     answer:
-      "Please speak to us about changing subjects or support. Places are limited, and Success and Excellence are not currently accepting new students. We can discuss availability during your consultation.",
+      "Please speak to us about changing subjects or support. Places are limited, and Success and Excellence are not currently accepting new students. We can discuss availability during your chat.",
   },
   {
-    question: "What happens in the free consultation?",
+    question: "What happens in the free chat?",
     answer:
       "A free 30-minute video call with the founders, student and parent. We ask about where your child is now, what they find hardest, and what you want by results day. If we are not the right fit, we will say so.",
   },
@@ -37,7 +37,7 @@ export const pricingFaqs: Faq[] = [
   {
     question: "Is there a contract or a minimum term?",
     answer:
-      "We will explain the available payment options and any minimum term during your consultation, before you decide to enrol.",
+      "We will explain the available payment options and any minimum term during your chat, before you decide to enrol.",
   },
 ];
 

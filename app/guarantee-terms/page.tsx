@@ -42,7 +42,7 @@ export default function GuaranteeTermsPage() {
         </p>
         <p>
           If you want the current position now, ask us on the{" "}
-          <Link href="/book">consultation call</Link> or email{" "}
+          <Link href="/book">chat</Link> or email{" "}
           <a href={`mailto:${site.email}`}>{site.email}</a> and we will send it to you.
         </p>
       </LegalSection>

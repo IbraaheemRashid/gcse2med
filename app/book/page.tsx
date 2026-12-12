@@ -7,9 +7,9 @@ import { bookingUrl } from "@/content/site";
 import { methodology } from "@/content/methodology";
 
 export const metadata: Metadata = {
-  title: "Book a free consultation",
+  title: "Let’s have a chat",
   description:
-    "Book a free 30-minute video consultation with GCSE2MED to talk through where your child is and what would move them forward.",
+    "Have a free 30-minute video chat with GCSE2MED to talk through where your child is and what would move them forward.",
   alternates: { canonical: "/book" },
 };
 
@@ -24,7 +24,7 @@ export default function BookPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Free consultation"
+        eyebrow="Free chat"
         title="30 minutes. Face to face. No obligation."
         lead="A video call with the founders, student and parent to understand what is going wrong and see whether GCSE2MED can help."
       />
@@ -37,7 +37,7 @@ export default function BookPage() {
                 <div className="overflow-hidden rounded-card border border-ink-200 shadow-card">
                   <iframe
                     src={bookingUrl}
-                    title="Consultation booking calendar"
+                    title="Chat booking calendar"
                     className="h-[720px] w-full border-0"
                     loading="lazy"
                   />

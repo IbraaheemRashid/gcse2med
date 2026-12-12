@@ -42,7 +42,7 @@ export default function TermsPage() {
 
       <LegalSection heading="Fees and payment">
         <p>
-          Fees and payment options are explained during your consultation and confirmed
+          Fees and payment options are explained during your chat and confirmed
           before enrolment.
         </p>
         <p>

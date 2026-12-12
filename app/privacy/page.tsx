@@ -58,18 +58,18 @@ export default function PrivacyPage() {
           </li>
           <li>
             <strong>Enquiries.</strong> Name, email address, optional phone number, the
-            subject you are interested in, and the message you send us. A consultation
+            subject you are interested in, and the message you send us. A chat
             request also tells us how you reached the site, for example from one of our
             adverts, where your browser makes that known. Nothing is saved on your device
             to do this.
           </li>
           <li>
-            <strong>Consultation bookings.</strong> Handled by our scheduling provider,
+            <strong>Chat bookings.</strong> Handled by our scheduling provider,
             which collects the name, email address and time slot you give it.
           </li>
           <li>
             <strong>Daily totals.</strong> We count how many assessments are started and
-            finished each day, and how many times the consultation form is opened and sent, in
+            finished each day, and how many times the chat form is opened and sent, in
             each subject and by how visitors reached the site (for example one of our adverts or
             a Google search), in a Google spreadsheet. The count holds only the date, the subject
             or that source, and totals. It uses no cookie, says nothing about who you are and is
@@ -78,7 +78,7 @@ export default function PrivacyPage() {
           <li>
             <strong>Website visits.</strong> We collect aggregate page-view statistics.
             If you allow advertising cookies, we also share page visits with Meta, and tell it
-            when an assessment is started or finished and when a consultation request is sent.
+            when an assessment is started or finished and when a chat request is sent.
           </li>
         </ul>
       </LegalSection>
@@ -90,7 +90,7 @@ export default function PrivacyPage() {
             performance of a service you requested, and your consent for the email.
           </li>
           <li>
-            <strong>To reply to an enquiry or arrange a consultation</strong> —
+            <strong>To reply to an enquiry or arrange a chat</strong> —
             legitimate interests in responding to someone who contacted us.
           </li>
           <li>
@@ -131,14 +131,14 @@ export default function PrivacyPage() {
           <li>Our hosting provider, to serve the website.</li>
           <li>Our database provider, to store enquiries and assessment results.</li>
           <li>Our email provider, to deliver reports and reply to enquiries.</li>
-          <li>Our scheduling provider, to run consultation bookings.</li>
+          <li>Our scheduling provider, to run chat bookings.</li>
           <li>Our anti-spam provider, to keep the forms from being abused.</li>
         </ul>
         <p>
           If you allow advertising cookies, Meta receives the address of the page you visit,
           browser information, your IP address and cookie identifiers. It is also told when
           you start or finish an assessment (and in which subject) and when you send a
-          consultation request. Meta may match this to a Facebook or Instagram account to
+          chat request. Meta may match this to a Facebook or Instagram account to
           measure and personalise advertising.
           See <a href="https://www.facebook.com/privacy/policy/">Meta’s privacy policy</a>.
         </p>
@@ -191,7 +191,7 @@ export default function PrivacyPage() {
         <p id="advertising-cookies">
           Advertising cookies start switched off. If you are 13 or older, you can
           allow the Meta Pixel to count page visits, assessments started and finished
-          (with the subject) and consultation requests sent. Assessment answers, scores,
+          (with the subject) and chat requests sent. Assessment answers, scores,
           names, email addresses and phone numbers are not included. You can use the whole
           site with the pixel off.
         </p>
