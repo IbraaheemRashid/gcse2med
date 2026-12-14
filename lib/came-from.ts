@@ -12,6 +12,9 @@ const adNames: Record<string, string> = {
   drop_controller: "Drop The Controller",
   final_chance: "Final Chance",
   first_session: "First Session Free",
+  chat_losing_marks: "Free Call: Losing Marks",
+  chat_after_mocks: "Free Call: After Mocks",
+  chat_on_track: "Free Call: On Track",
 };
 
 const clean = (value: string | null) =>
