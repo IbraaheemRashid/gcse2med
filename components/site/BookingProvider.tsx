@@ -109,7 +109,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
                   Let’s have a chat
                 </h2>
                 <p className="mt-1 text-sm text-ink-600">
-                  A free 30-minute video call with the founders, student and parent. We will explore what is going wrong and whether GCSE2MED can help.
+                  A free 10 minute call or WhatsApp with one of the founders. We will find out what is going wrong and whether GCSE2MED can help.
                 </p>
               </div>
               <Button

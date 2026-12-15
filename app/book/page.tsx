@@ -9,7 +9,7 @@ import { methodology } from "@/content/methodology";
 export const metadata: Metadata = {
   title: "Let’s have a chat",
   description:
-    "Have a free 30-minute video chat with GCSE2MED to talk through where your child is and what would move them forward.",
+    "Have a free 10 minute call or WhatsApp chat with GCSE2MED to talk through where your child is and what would move them forward.",
   alternates: { canonical: "/book" },
 };
 
@@ -25,8 +25,8 @@ export default function BookPage() {
     <>
       <PageHeader
         eyebrow="Free chat"
-        title="30 minutes. Face to face. No obligation."
-        lead="A video call with the founders, student and parent to understand what is going wrong and see whether GCSE2MED can help."
+        title="10 minutes. No obligation."
+        lead="A quick call or WhatsApp with one of the founders to understand what is going wrong and see whether GCSE2MED can help."
       />
 
       <Section className="bg-white">
