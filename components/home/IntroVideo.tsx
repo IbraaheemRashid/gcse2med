@@ -25,6 +25,7 @@ export function IntroVideo() {
             <p className="mt-4 text-[15px] leading-relaxed text-ink-600">
               Meet Yahiya and Subayr, the founders of GCSE2MED, and hear about the support they want to give every student.
             </p>
+            <p className="mt-4 text-[15px] font-semibold leading-relaxed text-brand-950">Between them, the founders have helped more than a thousand students.</p>
             <p className="mt-5 font-semibold text-brand-950">Yahiya &amp; Subayr · Co-Founders</p>
             <div className="mt-8">
               <ButtonLink href="/about#founders" size="lg">

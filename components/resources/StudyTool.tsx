@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { countAssessment } from "@/lib/count";
+import { countAssessment, countResource } from "@/lib/count";
+import { useBooking } from "@/components/site/BookingProvider";
 import { createToolEnvironment } from "@/lib/learning-tool-runtime";
 import { trackAssessmentComplete, trackAssessmentStart } from "@/lib/track";
 import { learningToolStyles } from "./learning-tool-styles";
@@ -10,6 +11,9 @@ type ToolModule = { markup: string; styles: string; mount: (...args: ReturnType<
 
 export function StudyTool({ id }: { id: string }) {
   const host = useRef<HTMLDivElement>(null);
+  const booking = useBooking();
+  const openBooking = useRef(booking.open);
+  useEffect(() => { openBooking.current = booking.open; }, [booking.open]);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   useEffect(() => {
     const element=host.current!;
@@ -23,6 +27,11 @@ export function StudyTool({ id }: { id: string }) {
       if(stage==="finish") { countAssessment(stage,subject); trackAssessmentComplete(subject); }
     };
     window.addEventListener("g2m:assessment",onAssessment);
+    // The results page asks for the site's booking box instead of leaving the page.
+    const onBook=(event: Event) => openBooking.current((event as CustomEvent<{ source?: string }>).detail?.source);
+    window.addEventListener("g2m:book",onBook);
+    // Flashcards and the question generator count as an opened resource.
+    if(!id.endsWith("-assessment")) countResource("resource-open",id);
     import(/* webpackIgnore: true */ url).then((tool: ToolModule) => {
       if(!active) return;
       // Only build-generated, same-origin content is mounted; no user HTML.
@@ -35,7 +44,7 @@ export function StudyTool({ id }: { id: string }) {
       environment?.dispose();
       setStatus("error");
     });
-    return () => { active=false; window.removeEventListener("g2m:assessment",onAssessment); environment?.dispose(); };
+    return () => { active=false; window.removeEventListener("g2m:assessment",onAssessment); window.removeEventListener("g2m:book",onBook); environment?.dispose(); };
   }, [id]);
   return <div className="study-tool">
     {status==="loading" && <p role="status" className="rounded-card border border-ink-200 bg-white p-8 text-ink-600">Loading your study tools…</p>}

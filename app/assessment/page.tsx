@@ -8,6 +8,8 @@ import { ButtonLink } from "@/components/ui/Button";
 import { subjects, levels, hasAssessment } from "@/content/subjects";
 import { assessmentFaqs } from "@/content/faqs";
 import { methodology } from "@/content/methodology";
+import { BookButton } from "@/components/site/BookButton";
+import { callMinutes } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Free GCSE assessment",
@@ -116,6 +118,14 @@ export default function AssessmentIndexPage() {
                     </li>
                   ))}
                 </ul>
+              </div>
+
+              <div className="mt-6 rounded-card border border-ink-200 bg-white p-6">
+                <h2 className="text-lg font-bold">Would rather skip the assessment?</h2>
+                <p className="mt-2 text-[15px] leading-relaxed text-ink-600">
+                  No problem. You can speak straight to us. It is a free {callMinutes} minute call with the team, and you can take the assessment any time.
+                </p>
+                <BookButton source="assessment-skip" variant="secondary" className="mt-4 w-full" />
               </div>
             </div>
           </div>

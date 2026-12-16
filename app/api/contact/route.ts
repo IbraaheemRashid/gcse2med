@@ -5,7 +5,7 @@ import { contactSchema } from "@/lib/schemas";
 import { recordCount } from "@/lib/count-server";
 import { recordLead } from "@/lib/supabase";
 import { sendEmail, sendInternalEmail } from "@/lib/email";
-import { internalNotificationEmail } from "@/lib/email-templates";
+import { consultationConfirmationEmail, internalNotificationEmail } from "@/lib/email-templates";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { verifyTurnstile } from "@/lib/turnstile";
 
@@ -34,7 +34,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const { name, email, phone, subject, message, consultation, cameFrom, marketingConsent, turnstileToken, website } =
+  const { name, email, phone, subject, message, consultation, cameFrom, openedFrom, grades, concern, startWhen, marketingConsent, turnstileToken, website } =
     parsed.data;
 
   // Honeypot: silently accept so a bot gets no signal that it was caught.
@@ -52,10 +52,17 @@ export async function POST(request: Request) {
       Name: name,
       Email: email,
       Phone: phone || "—",
-      "Subject of interest": subject || "—",
-      Message: message,
+      ...(consultation
+        ? {
+            "Current working grades": grades || "—",
+            "Main concern": concern || "—",
+            "Wants to start": startWhen || "—",
+          }
+        : { "Subject of interest": subject || "—", Message: message }),
       "Marketing consent": marketingConsent ? "yes" : "no",
-      ...(consultation ? { "Came from": cameFrom || "Unknown" } : {}),
+      ...(consultation
+        ? { "Came from": cameFrom || "Unknown", "Opened from": openedFrom || "Unknown" }
+        : {}),
     }),
     replyTo: email,
   };
@@ -73,6 +80,10 @@ export async function POST(request: Request) {
   // Counted for every visitor, whatever their cookie choice. No details are passed on.
   if (consultation) after(() => recordCount("consult-sent", "site", countLabel(cameFrom)));
 
+  // Straight away: tell the parent we have their request and what happens next.
+  // A failure here is logged by sendEmail and never fails the request.
+  if (consultation) after(() => sendEmail({ ...consultationConfirmationEmail(name, phone), to: email, replyTo: site.email }));
+
   await recordLead({
     email,
     name,
@@ -80,7 +91,10 @@ export async function POST(request: Request) {
     source: consultation ? "consultation" : "contact",
     message,
     marketingConsent: marketingConsent ?? false,
-    metadata: { subject: subject ?? null },
+    metadata: {
+      subject: subject ?? null,
+      ...(consultation ? { grades: grades ?? null, concern: concern ?? null, startWhen: startWhen ?? null, openedFrom: openedFrom ?? null } : {}),
+    },
   });
 
   return NextResponse.json({ ok: true });

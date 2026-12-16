@@ -3,7 +3,7 @@ import { Container, Section } from "@/components/ui/Layout";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ContactForm } from "@/components/site/ContactForm";
 import { BookButton } from "@/components/site/BookButton";
-import { site } from "@/content/site";
+import { callMinutes, site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Contact us",
@@ -30,7 +30,7 @@ export default function ContactPage() {
               <div className="rounded-card bg-ink-50 p-6">
                 <h2 className="text-lg font-bold">Would rather just talk?</h2>
                 <p className="mt-2 text-[15px] leading-relaxed text-ink-600">
-                  Have a free 30-minute video chat at a time that suits you.
+                  Have a free {callMinutes} minute call with the team.
                   No obligation, and no sales script.
                 </p>
                 <div className="mt-5">

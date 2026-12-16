@@ -39,10 +39,10 @@ export function Methodology() {
             {methodologyClosing}
           </p>
           <Link
-            href="/how-it-works"
+            href="/assessment"
             className="shrink-0 text-sm font-semibold text-accent-300 underline-offset-4 hover:underline"
           >
-            See what that looks like in a lesson &rarr;
+            Start with the free assessment &rarr;
           </Link>
         </div>
       </Container>

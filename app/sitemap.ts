@@ -5,7 +5,6 @@ import { subjects } from "@/content/subjects";
 
 const staticRoutes: { path: string; priority: number }[] = [
   { path: "/", priority: 1 },
-  { path: "/how-it-works", priority: 0.8 },
   { path: "/assessment", priority: 0.9 },
   { path: "/resources", priority: 0.7 },
   { path: "/resources/maths/question-generator", priority: 0.7 },

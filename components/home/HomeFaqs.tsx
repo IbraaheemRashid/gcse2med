@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Container, Section, SectionHeading } from "@/components/ui/Layout";
 import { Faqs, FaqJsonLd } from "@/components/ui/Faqs";
 import { pricingFaqs, assessmentFaqs } from "@/content/faqs";
+import { guaranteeDays } from "@/content/site";
 
 /**
  * The objections a parent has before they will book anything: how big the
@@ -14,12 +15,16 @@ import { pricingFaqs, assessmentFaqs } from "@/content/faqs";
  * silently change what the homepage asks.
  */
 const WANTED = [
+  "Is it really free?",
+  "What happens after the free assessment?",
+  "What happens on the free call?",
+  "Is it just one lesson a week?",
   "How big are the groups, really?",
+  `How does the ${guaranteeDays} day money-back guarantee work?`,
+  "How much does it cost?",
   "Is there a contract or a minimum term?",
   "Do you cover our exam board?",
-  "How do you report progress to parents?",
-  "What does the Grade A guarantee actually cover?",
-  "Is it really free?",
+  "Are the lessons online?",
 ];
 
 const pool = [...pricingFaqs, ...assessmentFaqs];
@@ -36,7 +41,7 @@ export function HomeFaqs() {
         <SectionHeading
           eyebrow="Before you ask"
           title="The questions parents ask us first"
-          lead="If yours is not here, ask it — we would rather answer it now than have you guess."
+          lead="If yours is not here, just ask us. We would rather answer it now than have you guess."
           align="center"
         />
 

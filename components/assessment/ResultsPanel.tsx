@@ -3,6 +3,7 @@
 import { Container } from "@/components/ui/Layout";
 import { ButtonLink } from "@/components/ui/Button";
 import { BookButton } from "@/components/site/BookButton";
+import { callMinutes } from "@/content/site";
 import { ReportForm } from "./ReportForm";
 import type { AssessmentResult } from "./types";
 
@@ -189,8 +190,8 @@ export function ResultsPanel({
                 Talk it through with us
               </h2>
               <p className="mt-2 text-[15px] leading-relaxed text-brand-100">
-                A free 30-minute video call with the founders, student and parent. We will go through what this
-                result actually means and what we would do about it.
+                A free {callMinutes} minute call with the team. We will go through what this
+                result means and give you an action plan to improve grades.
               </p>
               <div className="mt-5">
                 <BookButton

@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { buttonClasses } from "@/components/ui/Button";
+import { TrackedDownload } from "@/components/site/TrackedDownload";
 
 type Props = { title: string; detail: string; href: string; pages: number };
 
@@ -26,9 +27,9 @@ export function ChecklistCard({ title, detail, href, pages }: Props) {
         <button type="button" onClick={show} aria-haspopup="dialog" className={buttonClasses({ size: "sm" })}>
           Preview
         </button>
-        <a href={href} download className={buttonClasses({ variant: "secondary", size: "sm" })}>
+        <TrackedDownload href={href} className={buttonClasses({ variant: "secondary", size: "sm" })}>
           Download PDF ↓
-        </a>
+        </TrackedDownload>
       </div>
       <dialog
         ref={dialog}
@@ -45,7 +46,7 @@ export function ChecklistCard({ title, detail, href, pages }: Props) {
               <p className="text-sm text-ink-600">{pages} pages</p>
             </div>
             <div className="flex gap-3">
-              <a href={href} download className={buttonClasses({ size: "sm" })}>Download PDF ↓</a>
+              <TrackedDownload href={href} className={buttonClasses({ size: "sm" })}>Download PDF ↓</TrackedDownload>
               <button type="button" onClick={() => dialog.current?.close()} className={buttonClasses({ variant: "secondary", size: "sm" })}>
                 Close
               </button>

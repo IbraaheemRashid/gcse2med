@@ -18,6 +18,15 @@ export function countAssessment(stage: "start" | "finish", subject: string) {
   send(stage, subject);
 }
 
+/**
+ * A free resource was opened (flashcards, question generator) or a file was
+ * downloaded. `id` is a short fixed name such as "biology-flashcards" or
+ * "chemistry-checklist". Nothing about the visitor is sent.
+ */
+export function countResource(stage: "resource-open" | "resource-download", id: string) {
+  send(stage, id);
+}
+
 /** The consultation request form was shown. */
 export function countConsultationOpen() {
   send("consult-open", "site");

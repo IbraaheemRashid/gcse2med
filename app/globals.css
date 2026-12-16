@@ -143,6 +143,19 @@
   .home-refresh > section.py-16 { padding-block: 4.5rem; }
 }
 
+/* Slow review slideshow. The track holds the list twice, so sliding it by half
+   its width loops without a jump. */
+.review-marquee { overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent); }
+.review-track { display: flex; width: max-content; animation: marquee 80s linear infinite; }
+.review-marquee:hover .review-track,
+.review-marquee:focus-within .review-track,
+.review-marquee[data-paused="true"] .review-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .review-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .review-track { animation: none !important; }
+  .review-copy, .review-pause { display: none; }
+}
+
 /* Keep long labels and user-supplied content within narrow phone layouts. */
 @layer base {
   body { overflow-wrap: break-word; }

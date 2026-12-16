@@ -3,30 +3,29 @@ import { ContactForm } from "@/components/site/ContactForm";
 import { Container, Section } from "@/components/ui/Layout";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ButtonLink } from "@/components/ui/Button";
-import { bookingUrl } from "@/content/site";
+import { bookingUrl, callMinutes } from "@/content/site";
 import { methodology } from "@/content/methodology";
 
 export const metadata: Metadata = {
-  title: "Let’s have a chat",
-  description:
-    "Have a free 10 minute call or WhatsApp chat with GCSE2MED to talk through where your child is and what would move them forward.",
+  title: "Let’s talk about your child’s next steps",
+  description: `A free ${callMinutes} minute call with the GCSE2MED team so we can understand your child and whether or not we can support them.`,
   alternates: { canonical: "/book" },
 };
 
 const agenda = [
   "Where your child is now, in their words and yours",
-  "What is actually costing them marks — and whether it is knowledge, technique or carelessness",
-  "What we would do about it, and which tier fits",
-  "Whether we are the right fit at all. If we are not, we will say so",
+  "What is costing them marks, and whether it is knowledge, technique or carelessness",
+  "An action plan to improve their grades",
+  "Whether we can support them. If we are not the right fit, we will say so",
 ];
 
 export default function BookPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Free chat"
-        title="10 minutes. No obligation."
-        lead="A quick call or WhatsApp with one of the founders to understand what is going wrong and see whether GCSE2MED can help."
+        eyebrow="Speak to the team"
+        title="Let’s talk about your child’s next steps"
+        lead={`A free ${callMinutes} minute call with the team so we can understand your child and whether or not we can support them here. No obligation.`}
       />
 
       <Section className="bg-white">
@@ -43,7 +42,7 @@ export default function BookPage() {
                   />
                 </div>
               ) : (
-                <ContactForm consultation />
+                <ContactForm consultation source="book-page" />
               )}
             </div>
 

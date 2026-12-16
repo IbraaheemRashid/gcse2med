@@ -1,6 +1,12 @@
 import "server-only";
 
-export type CountStage = "start" | "finish" | "consult-open" | "consult-sent";
+export type CountStage =
+  | "start"
+  | "finish"
+  | "consult-open"
+  | "consult-sent"
+  | "resource-open"
+  | "resource-download";
 
 // Web app that adds one to the day's total (see scripts/assessment-count.gs).
 // The built-in link is only used on the live site, so local runs count nothing.

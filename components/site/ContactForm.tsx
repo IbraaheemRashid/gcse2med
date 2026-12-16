@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Field, checkboxClasses, inputClasses } from "@/components/ui/Field";
 import { Turnstile } from "@/components/site/Turnstile";
-import { site } from "@/content/site";
+import { callMinutes, site } from "@/content/site";
 import { subjects, levels } from "@/content/subjects";
 import { countConsultationOpen } from "@/lib/count";
 import { trackBookingLead } from "@/lib/track";
@@ -20,10 +20,18 @@ const options = subjects.flatMap((subject) =>
   }),
 );
 
-export function ContactForm({ consultation = false }: { consultation?: boolean }) {
+const startOptions = ["As soon as possible", "Within the next month", "After the mocks", "Not sure yet"];
+
+/**
+ * `consultation` is the short form for the free call: name, email and phone are
+ * needed, everything else is optional. `source` is where on the site it was
+ * opened from, so a request can be traced back to the page that brought it.
+ */
+export function ContactForm({ consultation = false, source }: { consultation?: boolean; source?: string }) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
   const [token, setToken] = useState("");
+  const [sentTo, setSentTo] = useState("");
   const [emailFallback, setEmailFallback] = useState(`mailto:${site.email}`);
 
   // Counts the form being shown, for everyone. Requests that are sent are counted by the server.
@@ -37,25 +45,33 @@ export function ContactForm({ consultation = false }: { consultation?: boolean }
     setError(null);
 
     const form = new FormData(event.currentTarget);
-    const yearGroup = String(form.get("yearGroup") ?? "");
-    const bestTime = String(form.get("bestTime") ?? "") || "Any time";
-    const emailBody = `Name: ${form.get("name")}\nEmail: ${form.get("email")}\nPhone: ${form.get("phone") || "Not provided"}\nSubject: ${form.get("subject") || "Not sure yet"}\n${consultation ? `Year group: ${yearGroup}\nBest time to call: ${bestTime}\n` : ""}${form.get("message") || "Please contact me to arrange a chat."}`;
-    setEmailFallback(`mailto:${site.email}?subject=${encodeURIComponent(consultation ? "Free chat request" : "Website enquiry")}&body=${encodeURIComponent(emailBody)}`);
+    const text = (key: string) => String(form.get(key) ?? "").trim();
+    const grades = text("grades");
+    const concern = text("concern");
+    const startWhen = text("startWhen");
+    const emailBody = consultation
+      ? `Name: ${text("name")}\nEmail: ${text("email")}\nPhone: ${text("phone")}\nCurrent working grades: ${grades || "Not given"}\nMain concern: ${concern || "Not given"}\nWhen to start: ${startWhen || "Not given"}\n`
+      : `Name: ${text("name")}\nEmail: ${text("email")}\nPhone: ${text("phone") || "Not provided"}\nSubject: ${text("subject") || "Not sure yet"}\n${text("message")}`;
+    setEmailFallback(`mailto:${site.email}?subject=${encodeURIComponent(consultation ? "Free call request" : "Website enquiry")}&body=${encodeURIComponent(emailBody)}`);
 
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: String(form.get("name") ?? ""),
-          email: String(form.get("email") ?? ""),
-          phone: String(form.get("phone") ?? ""),
+          name: text("name"),
+          email: text("email"),
+          phone: text("phone"),
           consultation,
           cameFrom: consultation ? cameFrom : undefined,
-          subject: String(form.get("subject") ?? "") || undefined,
-          message: consultation ? `Chat request (not confirmed). Year group: ${yearGroup}. Best time to call: ${bestTime}.\n${form.get("message") || "Please contact me to arrange a chat."}` : String(form.get("message") ?? ""),
+          openedFrom: consultation ? source : undefined,
+          grades: consultation ? grades || undefined : undefined,
+          concern: consultation ? concern || undefined : undefined,
+          startWhen: consultation ? startWhen || undefined : undefined,
+          subject: text("subject") || undefined,
+          message: consultation ? `Free call request (not confirmed).${concern ? ` Main concern: ${concern}` : ""}` : text("message"),
           marketingConsent: form.get("marketingConsent") === "on",
-          website: String(form.get("website") ?? ""),
+          website: text("website"),
           turnstileToken: token || undefined,
         }),
       });
@@ -63,6 +79,7 @@ export function ContactForm({ consultation = false }: { consultation?: boolean }
       const payload = (await response.json().catch(() => ({}))) as { error?: string };
       if (!response.ok) throw new Error(payload.error ?? "Something went wrong.");
 
+      setSentTo(text("email"));
       setStatus("sent");
       if (consultation) trackBookingLead();
     } catch (caught) {
@@ -73,11 +90,26 @@ export function ContactForm({ consultation = false }: { consultation?: boolean }
 
   if (status === "sent") {
     return (
-      <div className="rounded-card border border-emerald-200 bg-emerald-50 p-8">
-        <h2 className="text-xl font-bold text-emerald-900">{consultation ? "Chat request sent" : "Message sent"}</h2>
-        <p className="mt-3 text-[15px] leading-relaxed text-emerald-800">
-          Thank you — we’ll be in touch using the contact details you provided. {consultation ? "Your preferred time is a request; we’ll confirm an appointment with you." : "We look forward to hearing more about your child."}
-        </p>
+      <div role="status" className="rounded-card border border-emerald-200 bg-emerald-50 p-8">
+        <h2 className="text-xl font-bold text-emerald-900">{consultation ? "Thank you, we have your request" : "Message sent"}</h2>
+        {consultation ? (
+          <>
+            <p className="mt-3 text-[15px] leading-relaxed text-emerald-800">
+              In the next 24 hours, someone from the team will call or WhatsApp you to arrange your free {callMinutes} minute call.
+            </p>
+            <p className="mt-3 text-[15px] leading-relaxed text-emerald-800">
+              We are emailing a confirmation to <strong className="font-semibold">{sentTo}</strong> now. If it does not arrive within a few minutes, please check your junk folder.
+            </p>
+            <p className="mt-3 text-[15px] leading-relaxed text-emerald-800">
+              While you wait, the free assessment is the quickest way to see where your child is today.
+            </p>
+            <Link href="/assessment" className="mt-4 inline-block rounded-full bg-accent-300 px-6 py-3 font-semibold text-ink-900 hover:bg-accent-400">Take the free assessment</Link>
+          </>
+        ) : (
+          <p className="mt-3 text-[15px] leading-relaxed text-emerald-800">
+            Thank you. We’ll be in touch using the contact details you provided. We look forward to hearing more about your child.
+          </p>
+        )}
       </div>
     );
   }
@@ -87,7 +119,7 @@ export function ContactForm({ consultation = false }: { consultation?: boolean }
       onSubmit={onSubmit}
       className="rounded-card border border-ink-200 bg-white p-6 shadow-card sm:p-8"
     >
-      {consultation ? <p className="mb-5 text-sm text-ink-600">Four quick details and we’ll call or WhatsApp you to fix a time. It takes about 10 minutes and there is no obligation.</p> : null}
+      {consultation ? <p className="mb-5 text-sm text-ink-600">Three quick details are all we need. We will call or WhatsApp you in the next 24 hours to arrange a time for your free {callMinutes} minute call. There is no obligation.</p> : null}
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Your name" className="sm:col-span-1">
           <input name="name" required autoComplete="name" className={inputClasses} />
@@ -103,54 +135,49 @@ export function ContactForm({ consultation = false }: { consultation?: boolean }
           />
         </Field>
 
-        <Field label="Phone" className="sm:col-span-1">
+        <Field label="Phone" className="sm:col-span-2">
           <input name="phone" required minLength={7} maxLength={40} type="tel" autoComplete="tel" className={inputClasses} />
         </Field>
 
         {consultation ? (
-          <Field label="Your child’s year" className="sm:col-span-1">
-            <select name="yearGroup" required defaultValue="" className={inputClasses}>
-              <option value="" disabled>Choose a year</option>
-              <option value="Year 9">Year 9</option>
-              <option value="Year 10">Year 10</option>
-              <option value="Year 11">Year 11</option>
-              <option value="Resitting">Resitting</option>
-              <option value="Other">Other</option>
-            </select>
-          </Field>
-        ) : null}
-
-        <Field label="Subject of interest" optional className="sm:col-span-1">
-          <select name="subject" defaultValue="" className={inputClasses}>
-            <option value="">Not sure yet</option>
-            {options.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </Field>
-
-        {consultation ? (
-          <Field label="Best time to call (UK)" optional className="sm:col-span-1">
-            <select name="bestTime" defaultValue="" className={inputClasses}>
-              <option value="">Any time</option>
-              <option value="Weekday daytime">Weekday daytime</option>
-              <option value="Weekday after school (4 to 6pm)">Weekday after school (4 to 6pm)</option>
-              <option value="Weekday evening (6 to 9pm)">Weekday evening (6 to 9pm)</option>
-              <option value="Weekend">Weekend</option>
-            </select>
-          </Field>
+          <>
+            <Field label="Current working grades" optional className="sm:col-span-1">
+              <input name="grades" maxLength={200} className={inputClasses} placeholder="For example Maths 5, Science 4" />
+            </Field>
+            <Field label="When would you like to start?" optional className="sm:col-span-1">
+              <select name="startWhen" defaultValue="" className={inputClasses}>
+                <option value="">Choose one</option>
+                {startOptions.map((option) => (
+                  <option key={option} value={option}>{option}</option>
+                ))}
+              </select>
+            </Field>
+            <Field label="What is your child finding hardest?" optional className="sm:col-span-2">
+              <textarea name="concern" rows={3} maxLength={1500} className={inputClasses} placeholder="Anything you would like us to know before the call" />
+            </Field>
+          </>
         ) : (
-          <Field label="How can we help?" className="sm:col-span-2">
-            <textarea
-              name="message"
-              required
-              rows={5}
-              className={inputClasses}
-              placeholder="Which year group is your child in, and what are you finding hardest at the moment?"
-            />
-          </Field>
+          <>
+            <Field label="Subject of interest" optional className="sm:col-span-2">
+              <select name="subject" defaultValue="" className={inputClasses}>
+                <option value="">Not sure yet</option>
+                {options.map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Field label="How can we help?" className="sm:col-span-2">
+              <textarea
+                name="message"
+                required
+                rows={5}
+                className={inputClasses}
+                placeholder="Which year group is your child in, and what are you finding hardest at the moment?"
+              />
+            </Field>
+          </>
         )}
       </div>
 
@@ -183,7 +210,7 @@ export function ContactForm({ consultation = false }: { consultation?: boolean }
       ) : null}
 
       <Button type="submit" size="lg" className="mt-6" disabled={status === "sending"}>
-        {status === "sending" ? "Sending…" : consultation ? "Request a chat" : "Send message"}
+        {status === "sending" ? "Sending…" : consultation ? "Request my free call" : "Send message"}
       </Button>
 
       <p className="mt-4 text-xs leading-relaxed text-ink-500">
@@ -196,4 +223,3 @@ export function ContactForm({ consultation = false }: { consultation?: boolean }
     </form>
   );
 }
-

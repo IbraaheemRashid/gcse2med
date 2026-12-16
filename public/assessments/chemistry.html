@@ -165,6 +165,26 @@
   }
   .small-link:hover { color: var(--blue); }
 
+  /* ---------- Results: right v wrong bar and the call box ---------- */
+  .rw-bar { display: flex; height: 18px; border-radius: 999px; overflow: hidden; background: var(--line); margin: 4px 0 8px; }
+  .rw-bar .rw-right { background: var(--green); height: 100%; transform-origin: left; animation: rwgrow 0.9s ease-out both; }
+  .rw-bar .rw-wrong { background: var(--red); height: 100%; transform-origin: left; animation: rwgrow 0.9s ease-out 0.15s both; }
+  @keyframes rwgrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @media (prefers-reduced-motion: reduce) { .rw-bar .rw-right, .rw-bar .rw-wrong { animation: none; } }
+  .rw-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; font-weight: 600; margin: 0 0 14px; color: var(--ink); }
+  .rw-dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+  .rw-dot.right { background: var(--green); }
+  .rw-dot.wrong { background: var(--red); }
+  .cta-box.cta-results { border: 3px solid #FBC11B; padding: 30px 24px; margin: 18px 0 22px; box-shadow: 0 10px 30px rgba(0,0,0,0.18); }
+  .cta-box.cta-results h2 { font-size: 24px; line-height: 1.25; }
+  .cta-box.cta-results p { max-width: 52ch; }
+  .cta-box.cta-results .btn-primary { background: #FBC11B; color: #0f172a; font-size: 17px; font-weight: 700; padding: 16px 34px; }
+  .cta-box.cta-results .btn-primary:hover { background: #FFD94D; }
+  .cta-box .cta-note { font-size: 13px; color: #C9D9EB; margin: 12px auto 0; }
+
+  .cta-sticky { position: sticky; bottom: 12px; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 18px; padding: 10px 12px 10px 18px; border-radius: 999px; background: var(--blue-deep); color: #fff; box-shadow: 0 8px 28px rgba(0,0,0,0.3); font-size: 14.5px; font-weight: 600; }
+  .cta-sticky .btn-primary { background: #FBC11B; color: #0f172a; width: auto; padding: 10px 22px; font-weight: 700; }
+  @media (max-width: 560px) { .cta-sticky { padding: 8px; border-radius: 999px; } .cta-sticky span { display: none; } .cta-sticky .btn-primary { width: 100%; text-align: center; padding: 12px 18px; } }
   .cta-box {
     background: var(--blue-deep);
     border-radius: 14px;
@@ -1608,6 +1628,8 @@ function renderResults() {
       <h1 class="sr-only" tabindex="-1">Your ${CFG.subject} results</h1>
       <div class="score ${band.colour}" id="score-num" data-target="${overallPct}">0%</div>
       <div class="frac">${correctCount} out of ${qs.length} correct${idkCount ? ` · ${idkCount} marked “I don’t know”` : ''}</div>
+      <div class="rw-bar" role="img" aria-label="${correctCount} right and ${qs.length - correctCount} wrong out of ${qs.length}"><span class="rw-right" style="width:${(correctCount / qs.length) * 100}%"></span><span class="rw-wrong" style="width:${((qs.length - correctCount) / qs.length) * 100}%"></span></div>
+      <div class="rw-legend" aria-hidden="true"><span><i class="rw-dot right"></i>${correctCount} right</span><span><i class="rw-dot wrong"></i>${qs.length - correctCount} wrong</span></div>
       <div class="result-meta">${meta}</div>
       <div class="band-label ${band.colour}">${band.label}</div>
       <h2>${band.headline}</h2>
@@ -1618,19 +1640,21 @@ function renderResults() {
   if (state.elapsed && state.elapsed < rushedLimit) {
     wrap.appendChild(el(`<div class="rushed-note" role="note">⚡ You finished in ${formatDuration(state.elapsed)}. If you rushed or guessed, this score won’t show what you really know — try again when you have about ${Math.round(TIMER_START_SECONDS / 60)} minutes.</div>`));
   }
-  wrap.appendChild(el(`
-    <div class="cta-box no-print">
-      <h2>Not sure what to do with this?</h2>
-      <p>Let’s have a chat — ask us anything, and we’ll help get you on the right track.</p>
-      <a class="btn btn-primary" href="/book" rel="noopener" style="text-decoration:none;display:inline-block;">Book a FREE consultation</a>
-    </div>`));
+  const ctaBox = el(`
+    <div class="cta-box cta-results no-print">
+      <h2>Here are your child’s results. Let’s talk through the gaps.</h2>
+      <p>Book a free 15 minute call with the team. We will go through the results, give you an action plan to improve grades, and decide together whether we can support your child.</p>
+      <a class="btn btn-primary" href="/book" rel="noopener" style="text-decoration:none;display:inline-block;">Book your free call</a>
+      <p class="cta-note">Free. No obligation.</p>
+    </div>`);
+  // The site opens its booking box, so the visitor stays on their results.
+  ctaBox.querySelector('a').addEventListener('click', ev => {
+    ev.preventDefault();
+    window.dispatchEvent(new CustomEvent('g2m:book', { detail: { source: 'assessment-results' } }));
+  });
+  wrap.appendChild(ctaBox);
   const wrongOnes = qs.map((q, idx) => ({q, idx})).filter(x => !isCorrect(x.q, mainAnswers[x.idx]));
-  if (wrongOnes.length) {
-    const top = el(`<button class="btn btn-secondary practise-top no-print">Practise the ${wrongOnes.length} question${wrongOnes.length === 1 ? '' : 's'} you got wrong →</button>`);
-    top.onclick = () => startPractice(wrongOnes.map(x => state.mainActiveIndexes[x.idx]));
-    wrap.appendChild(top);
-  }
-
+  
   wrap.appendChild(el(`<h2 class="section-title">Topic-by-topic breakdown</h2>`));
   wrap.appendChild(el(`<p class="section-sub">Where the marks went. Tap a topic to see its questions.${CFG.hasCourse ? ' Topic names follow the AQA course; Edexcel and OCR group some topics differently.' : ''}</p>`));
   wrap.appendChild(el(`<p class="rag-key"><span><span class="rag-dot rag-green" aria-hidden="true">✓</span> 70% or more</span><span><span class="rag-dot rag-amber" aria-hidden="true">!</span> 50–69%</span><span><span class="rag-dot rag-red" aria-hidden="true">✕</span> below 50%</span></p>`));
@@ -1716,6 +1740,12 @@ function renderResults() {
   btnRow.appendChild(printBtn);
   wrap.appendChild(btnRow);
   wrap.appendChild(el(`<p class="small-note no-print">Your result is saved on this device, so you can come back to it. Taking a new test keeps this one until you finish the next.</p>`));
+  const stickyBar = el(`<div class="cta-sticky no-print"><span>Talk through the gaps with the team. Free 15 minute call.</span><a class="btn btn-primary" href="/book" rel="noopener" style="text-decoration:none;display:inline-block;">Book your free call</a></div>`);
+  stickyBar.querySelector('a').addEventListener('click', ev => {
+    ev.preventDefault();
+    window.dispatchEvent(new CustomEvent('g2m:book', { detail: { source: 'assessment-results-bar' } }));
+  });
+  wrap.appendChild(stickyBar);
   return wrap;
 }
 

@@ -2,7 +2,7 @@ import "server-only";
 
 import type { AssessmentResult } from "./marking";
 import { subjectById, levelById } from "@/content/subjects";
-import { site } from "@/content/site";
+import { callMinutes, site } from "@/content/site";
 
 const BRAND = "#2456eb";
 const INK = "#1e293b";
@@ -100,8 +100,8 @@ export function assessmentReportEmail(result: AssessmentResult): {
     }
 
     <div style="margin:28px 0 0;padding-top:20px;border-top:1px solid #e2e8f0;">
-      <p style="margin:0 0 14px;line-height:1.7;">Want to talk through what this means and what to do next? A free chat is a 30-minute video call with the founders, student and parent to understand what is going wrong and whether GCSE2MED can help.</p>
-      <a href="${site.url}/book" style="display:inline-block;background:${BRAND};color:#ffffff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:8px;">Let’s have a chat</a>
+      <p style="margin:0 0 14px;line-height:1.7;">Want to talk through what this means and what to do next? Have a free ${callMinutes} minute call with the team. We will give you an action plan to improve grades, and decide together whether we can support your child.</p>
+      <a href="${site.url}/book" style="display:inline-block;background:${BRAND};color:#ffffff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:8px;">Speak to the team</a>
     </div>`;
 
   const text = [
@@ -121,7 +121,7 @@ export function assessmentReportEmail(result: AssessmentResult): {
       `  ${question.explanation}`,
       "",
     ]),
-    `Let’s have a chat: ${site.url}/book`,
+    `Speak to the team (a free ${callMinutes} minute call): ${site.url}/book`,
   ].join("\n");
 
   return {
@@ -129,6 +129,58 @@ export function assessmentReportEmail(result: AssessmentResult): {
     html: shell(heading, body),
     text,
   };
+}
+
+/**
+ * Sent to the parent the moment a free call request comes in. It says what
+ * happens next and gives them something to do while they wait.
+ */
+export function consultationConfirmationEmail(
+  name: string,
+  phone: string,
+): { subject: string; html: string; text: string } {
+  const first = name.trim().split(/\s+/)[0] || "there";
+  const lines = [
+    `Hi ${first},`,
+    "Thank you for getting in touch about your child’s next steps. We have your request.",
+    `In the next 24 hours, someone from the team will call or WhatsApp you on ${phone} to arrange a time for your free ${callMinutes} minute call.`,
+  ];
+  const onTheCall = [
+    "Hear where your child is now and what they find hardest",
+    "Give you an action plan to improve their grades",
+    "Decide together whether we can support them",
+  ];
+  const nextStep = "In the meantime, the free assessment is the quickest way to see where your child is today. It means we can talk about real results on the call.";
+
+  const html = shell(
+    "Thank you, we have your request",
+    `<h1 style="margin:0 0 16px;font-size:22px;letter-spacing:-0.02em;">Thank you, ${escapeHtml(first)}</h1>
+    <p style="margin:0 0 14px;line-height:1.7;">${escapeHtml(lines[1])}</p>
+    <p style="margin:0 0 20px;line-height:1.7;">${escapeHtml(lines[2])}</p>
+    <p style="margin:0 0 8px;font-weight:600;">On the call we will:</p>
+    <ul style="margin:0 0 24px;padding-left:20px;line-height:1.8;">${onTheCall.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+    <p style="margin:0 0 14px;line-height:1.7;">${escapeHtml(nextStep)}</p>
+    <a href="${site.url}/assessment" style="display:inline-block;background:${BRAND};color:#ffffff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:8px;">Take the free assessment</a>
+    <p style="margin:24px 0 0;line-height:1.7;color:${MUTED};">If you have a question before then, just reply to this email.<br>The ${escapeHtml(site.name)} team</p>`,
+  );
+
+  const text = [
+    `Thank you, ${first}`,
+    "",
+    lines[1],
+    lines[2],
+    "",
+    "On the call we will:",
+    ...onTheCall.map((item) => `- ${item}`),
+    "",
+    nextStep,
+    `Take the free assessment: ${site.url}/assessment`,
+    "",
+    "If you have a question before then, just reply to this email.",
+    `The ${site.name} team`,
+  ].join("\n");
+
+  return { subject: "Thank you, we have your request", html, text };
 }
 
 export function internalNotificationEmail(

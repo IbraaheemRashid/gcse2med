@@ -40,23 +40,30 @@ export const bookingUrl = process.env.NEXT_PUBLIC_BOOKING_URL ?? "";
  */
 export const introVideoUrl = process.env.NEXT_PUBLIC_INTRO_VIDEO_URL ?? "";
 
+/**
+ * Length of the free call with the team. One place, so the home page, the
+ * booking box, /book, the FAQs and the emails can never disagree.
+ * TODO(client): the ads say 10 minutes, the brief for this refresh says 15.
+ */
+export const callMinutes = 15;
+
+/** Money-back window, in days. TODO(client): confirm the exact terms. */
+export const guaranteeDays = 14;
+
 export const primaryNav = [
-  { href: "/how-it-works", label: "How it works" },
-  { href: "/assessment", label: "Free assessment" },
-  { href: "/resources", label: "Resources" },
+  { href: "/resources", label: "Free resources" },
   { href: "/about", label: "About" },
 ] as const;
 
 export const footerNav = {
   Learn: [
-    { href: "/how-it-works", label: "How it works" },
-    { href: "/resources", label: "Resources" },
     { href: "/assessment", label: "Free assessment" },
+    { href: "/resources", label: "Free resources" },
   ],
   Company: [
     { href: "/about", label: "About us" },
     { href: "/contact", label: "Contact" },
-    { href: "/book", label: "Have a chat" },
+    { href: "/book", label: "Speak to the team" },
   ],
   Legal: [
     { href: "/about#safeguarding", label: "Safeguarding" },

@@ -3,6 +3,9 @@ import type { Metadata } from "next";
 import { FounderClass } from "@/components/home/FounderClass";
 import { Hero } from "@/components/home/Hero";
 import { Reviews } from "@/components/home/Reviews";
+import { GetStarted } from "@/components/home/GetStarted";
+import { Mentorship } from "@/components/home/Mentorship";
+import { Guarantee } from "@/components/home/Guarantee";
 import { Methodology } from "@/components/home/Methodology";
 import { IntroVideo } from "@/components/home/IntroVideo";
 import { TierSummary } from "@/components/home/TierSummary";
@@ -22,10 +25,13 @@ export default function HomePage() {
       <Hero />
       <ExamCountdown />
       <Reviews />
-      <TierSummary />
-      <FreeResources />
+      <GetStarted />
+      <Mentorship />
+      <Guarantee />
       <IntroVideo />
+      <FreeResources />
       <Methodology />
+      <TierSummary />
       <FounderClass />
       <HomeFaqs />
       <FinalCta />

@@ -42,6 +42,12 @@ export const contactSchema = z.object({
   consultation: z.boolean().default(false),
   /** How the visit reached the site. A bad value must never block a request. */
   cameFrom: z.string().trim().max(120).optional().catch(undefined),
+  /** Which button on the site opened the form. Never blocks a request either. */
+  openedFrom: z.string().trim().max(60).regex(/^[a-z0-9-]+$/i).optional().catch(undefined),
+  /** Optional extras on the free call form. */
+  grades: z.string().trim().max(200).optional(),
+  concern: z.string().trim().max(1500).optional(),
+  startWhen: z.string().trim().max(80).optional(),
   subject: z.string().trim().max(120).optional(),
   message: z.string().trim().min(10, "Please tell us a little more").max(4000),
   marketingConsent: z.boolean().optional(),

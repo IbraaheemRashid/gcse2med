@@ -10,7 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { ContactForm } from "@/components/site/ContactForm";
-import { bookingUrl } from "@/content/site";
+import { bookingUrl, callMinutes } from "@/content/site";
 import { Button } from "@/components/ui/Button";
 
 type BookingContextValue = {
@@ -31,12 +31,14 @@ export function useBooking(): BookingContextValue {
 
 export function BookingProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [source, setSource] = useState("unknown");
   const closeRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const lastFocused = useRef<HTMLElement | null>(null);
 
   const open = useCallback((source = "unknown") => {
     lastFocused.current = document.activeElement as HTMLElement | null;
+    setSource(source);
     setIsOpen(true);
     // Fire-and-forget funnel event; harmless when analytics is not loaded.
     window.dispatchEvent(
@@ -106,10 +108,13 @@ export function BookingProvider({ children }: { children: ReactNode }) {
             <div className="flex items-start justify-between gap-4 border-b border-ink-200 px-6 py-4">
               <div>
                 <h2 id="booking-dialog-title" className="text-lg font-bold">
-                  Let’s have a chat
+                  Let’s talk about your child’s next steps
                 </h2>
                 <p className="mt-1 text-sm text-ink-600">
-                  A free 10 minute call or WhatsApp with one of the founders. We will find out what is going wrong and whether GCSE2MED can help.
+                  A free {callMinutes} minute call with the team so we can understand your child and whether or not we can support them here.
+                </p>
+                <p className="mt-1 text-sm text-ink-600">
+                  We will give you an action plan to improve grades, and decide together whether we can help.
                 </p>
               </div>
               <Button
@@ -133,7 +138,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
                   loading="lazy"
                 />
               ) : (
-                <div className="p-4 sm:p-6"><ContactForm consultation /></div>
+                <div className="p-4 sm:p-6"><ContactForm consultation source={source} /></div>
               )}
             </div>
           </div>

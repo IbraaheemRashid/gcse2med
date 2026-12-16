@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { resourceSubjects } from "@/content/resource-subjects";
 import { ResourceDownloads } from "@/components/site/ResourceDownloads";
+import { ResourceCallout } from "@/components/site/ResourceCallout";
 import { Container, Section } from "@/components/ui/Layout";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ButtonLink } from "@/components/ui/Button";
@@ -33,5 +34,6 @@ export default async function SubjectResources({params}: Props) {
       <div className="mt-6 flex flex-wrap gap-5"><Link href={"/assessment/" + subject + "/gcse"} className="font-semibold text-brand-700 underline">Take a free assessment</Link></div>
     </Container></Section>
     <ResourceDownloads subject={subject}/>
+    <ResourceCallout source={"resources-" + subject}/>
   </>;
 }

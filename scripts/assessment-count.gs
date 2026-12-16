@@ -17,6 +17,11 @@
 var TAB = 'Daily totals';
 var AD_TAB = 'By ad';
 var CONSULT_TAB = 'Consultations';
+// One row per day and free resource: times it was opened (flashcards, question
+// generator) and downloaded (PDFs). Added with the home page refresh: paste this
+// script over the old one and deploy a new version for it to take effect.
+var RESOURCE_TAB = 'Resources';
+var RESOURCE = /^[a-z0-9-]{3,60}$/;
 var SUBJECTS = ['biology', 'chemistry', 'physics', 'maths'];
 // A short label starting with a letter, so it can never be read as a formula.
 var SOURCE = /^[A-Za-z][A-Za-z0-9 ()\/':-]{0,69}$/;
@@ -69,14 +74,17 @@ function doPost(e) {
   }
   var consultation = data.stage === 'consult-open' || data.stage === 'consult-sent';
   var assessment = SUBJECTS.indexOf(data.subject) !== -1 && (data.stage === 'start' || data.stage === 'finish');
-  if (!consultation && !assessment) return reply('ignored');
+  var resource = typeof data.subject === 'string' && RESOURCE.test(data.subject) && (data.stage === 'resource-open' || data.stage === 'resource-download');
+  if (!consultation && !assessment && !resource) return reply('ignored');
   var source = typeof data.source === 'string' && SOURCE.test(data.source) ? data.source : null;
 
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
     var day = Utilities.formatDate(new Date(), 'Europe/London', 'yyyy-MM-dd');
-    if (consultation) {
+    if (resource) {
+      addOne(tab(RESOURCE_TAB, 'Resource', 'Opened', 'Downloaded'), day, data.subject, data.stage === 'resource-open');
+    } else if (consultation) {
       addOne(setupConsultations(), day, source || 'Unknown', data.stage === 'consult-open');
     } else {
       var subject = data.subject.charAt(0).toUpperCase() + data.subject.slice(1);

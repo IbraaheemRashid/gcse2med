@@ -49,7 +49,10 @@ export function Header() {
           </nav>
 
           <div className="hidden items-center gap-2 lg:flex">
-            <BookButton source="header" size="sm" />
+            <BookButton source="header" size="sm" variant="secondary" />
+            <ButtonLink href="/assessment" variant="accent" size="sm">
+              Free assessment
+            </ButtonLink>
           </div>
 
           <button
@@ -94,15 +97,15 @@ export function Header() {
               ))}
             </nav>
             <div className="mt-3 flex flex-col gap-2">
-              <BookButton source="mobile-nav" className="w-full" />
               <ButtonLink
                 href="/assessment"
                 variant="accent"
                 className="w-full"
                 onClick={() => setOpen(false)}
               >
-                Take the free assessment
+                Take a free assessment
               </ButtonLink>
+              <BookButton source="mobile-nav" variant="secondary" className="w-full" />
             </div>
           </Container>
         </div>
