@@ -19,7 +19,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy policy"
-      updated="20 November 2026"
+      updated="23 December 2026"
       intro={
         <p>
           This policy covers the {site.name} website. Because most of our students are
@@ -78,8 +78,9 @@ export default function PrivacyPage() {
           </li>
           <li>
             <strong>Website visits.</strong> We collect aggregate page-view statistics.
-            If you allow advertising cookies, we also share page visits with Meta, and tell it
-            when an assessment is started or finished and when a chat request is sent.
+            If you allow optional cookies, we also measure visits with Google Analytics and share
+            page visits with Meta, and tell both when an assessment is started or finished and when
+            a chat request is sent.
           </li>
         </ul>
       </LegalSection>
@@ -104,7 +105,8 @@ export default function PrivacyPage() {
             interests, using aggregated results rather than individual ones.
           </li>
           <li>
-            <strong>To measure our advertising.</strong> We use the Meta Pixel with your consent.
+            <strong>To measure our website and advertising.</strong> We use Google Analytics and
+            the Meta Pixel with your consent.
             You can change your choice in Cookie settings at the bottom of every page.
           </li>
         </ul>
@@ -114,7 +116,7 @@ export default function PrivacyPage() {
         <p>
           Our assessments are designed for students, many of whom are under eighteen. A
           student can complete an assessment and see their results without entering a
-          name or email address, or allowing advertising cookies.
+          name or email address, or allowing optional cookies.
         </p>
         <p>
           If a student is under 13, we ask that a parent or guardian enters the email
@@ -136,7 +138,16 @@ export default function PrivacyPage() {
           <li>Our anti-spam provider, to keep the forms from being abused.</li>
         </ul>
         <p>
-          If you allow advertising cookies, Meta receives the address of the page you visit,
+          If you allow optional cookies, Google Analytics receives the address of the pages you
+          visit, how you reached the site, details of your browser and device, your approximate
+          location and cookie identifiers, and actions such as scrolling, downloading a file,
+          using a form or clicking a link to another website. It is also told when an assessment
+          is started or finished (and in which subject) and when a chat request is sent. Google uses this to
+          provide our reports, and we have not turned on its advertising features. See{" "}
+          <a href="https://policies.google.com/privacy">Google’s privacy policy</a>.
+        </p>
+        <p>
+          If you allow optional cookies, Meta receives the address of the page you visit,
           browser information, your IP address and cookie identifiers. It is also told when
           you start or finish an assessment (and in which subject) and when you send a
           chat request. Meta may match this to a Facebook or Instagram account to
@@ -190,16 +201,18 @@ export default function PrivacyPage() {
 
       <LegalSection heading="Cookies">
         <p id="advertising-cookies">
-          Advertising cookies start switched off. If you are 13 or older, you can
-          allow the Meta Pixel to count page visits, assessments started and finished
-          (with the subject) and chat requests sent. Assessment answers, scores,
+          Optional cookies start switched off. If you are 13 or older, you can allow
+          Google Analytics and the Meta Pixel to count page visits, assessments started and
+          finished (with the subject) and chat requests sent. Assessment answers, scores,
           names, email addresses and phone numbers are not included. You can use the whole
-          site with the pixel off.
+          site with them off.
         </p>
         <p>
-          A cookie remembers your choice in this browser for 180 days. To switch the
-          pixel on or off, open Cookie settings at the bottom of any page. Switching it
-          off stops future events. You can also clear cookies in your browser.
+          A cookie remembers your choice in this browser for 180 days. Google Analytics
+          sets its own cookies (their names start with _ga), which also last up to 180 days.
+          To switch optional cookies on or off, open Cookie settings at the bottom of any
+          page. Switching them off stops future events. You can also clear cookies in your
+          browser.
         </p>
         <p>
           Your browser may also store progress on your device so you can return to an

@@ -1,10 +1,14 @@
-// Meta Pixel events beyond the page view. Nothing is sent unless the visitor
-// allowed advertising cookies. Never pass answers, scores, names, email
+// Meta Pixel and Google Analytics events beyond the page view. Nothing is sent
+// unless the visitor allowed optional cookies. Never pass answers, scores, names, email
 // addresses or phone numbers: the cookie notice says we do not share them.
 import { MARKETING_COOKIE } from "@/lib/meta-pixel";
 
+function allowed() {
+  return document.cookie.split("; ").includes(`${MARKETING_COOKIE}=allow`);
+}
+
 function send(kind: "track" | "trackCustom", event: string, params: Record<string, string>) {
-  if (!document.cookie.split("; ").includes(`${MARKETING_COOKIE}=allow`)) return;
+  if (!allowed()) return;
   try {
     window.fbq?.(kind, event, params);
   } catch {
@@ -12,17 +16,29 @@ function send(kind: "track" | "trackCustom", event: string, params: Record<strin
   }
 }
 
+function sendGoogle(event: string, params: Record<string, string>) {
+  if (!allowed()) return;
+  try {
+    window.gtag?.("event", event, params);
+  } catch {
+    // Same rule: measuring must never break the page.
+  }
+}
+
 /** A new assessment was started. */
 export function trackAssessmentStart(subject: string) {
   send("trackCustom", "AssessmentStart", { subject });
+  sendGoogle("assessment_start", { subject });
 }
 
 /** The last question was answered. Not fired when saved results are reopened. */
 export function trackAssessmentComplete(subject: string) {
   send("trackCustom", "AssessmentComplete", { subject });
+  sendGoogle("assessment_complete", { subject });
 }
 
 /** A consultation request was accepted by the server. */
 export function trackBookingLead() {
   send("track", "Lead", { content_name: "consultation_request" });
+  sendGoogle("generate_lead", { lead_type: "chat_request" });
 }

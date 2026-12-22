@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { startGoogleAnalytics, stopGoogleAnalytics } from "@/lib/google-analytics";
 import { MARKETING_COOKIE } from "@/lib/meta-pixel";
 
 type Choice = "allow" | "decline";
@@ -39,9 +40,12 @@ function subscribe(notify: () => void) {
 function syncPageView() {
   if (readChoice() !== "allow") {
     if (lastPage !== null) window.fbq?.("consent", "revoke");
+    stopGoogleAnalytics();
     lastPage = null;
     return;
   }
+
+  startGoogleAnalytics();
 
   if (lastPage === window.location.pathname) return;
   if (!initialized) {
@@ -90,15 +94,16 @@ export function MarketingCookies() {
           aria-labelledby="marketing-cookie-title"
           className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-lg rounded-card border border-ink-200 bg-white p-5 text-left text-ink-900 shadow-lg"
         >
-          <h2 id="marketing-cookie-title" className="text-lg font-bold">Optional advertising cookies</h2>
+          <h2 id="marketing-cookie-title" className="text-lg font-bold">Optional cookies</h2>
           <p className="mt-2 text-sm leading-relaxed">
-            Can we tell Meta (Facebook and Instagram) which pages you visit, when you start or finish an assessment
-            and when you ask for a chat? It shows us how our ads perform. We don’t send your answers or score.
+            Can we use Google Analytics, and tell Meta (Facebook and Instagram), to see which pages you visit, when
+            you start or finish an assessment and when you ask for a chat? It shows us how the site and our ads
+            perform. We don’t send your answers or score.
             You can use every assessment either way. If you’re under 13, choose “Keep off”.
             {" "}<Link href="/privacy#advertising-cookies" className="underline" onClick={() => { setDismissed(true); setEditing(false); }}>Privacy policy</Link>
           </p>
           {editing && choice && (
-            <p className="mt-2 text-sm">Advertising cookies are currently {choice === "allow" ? "on" : "off"}.</p>
+            <p className="mt-2 text-sm">Optional cookies are currently {choice === "allow" ? "on" : "off"}.</p>
           )}
           <div className="mt-4 flex flex-wrap gap-2">
             <button type="button" className={buttonStyle} onClick={() => save("decline")}>
