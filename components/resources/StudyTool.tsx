@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { countAssessment } from "@/lib/count";
+import { countAssessment, countFlashcards } from "@/lib/count";
 import { createToolEnvironment } from "@/lib/learning-tool-runtime";
 import { trackAssessmentComplete, trackAssessmentStart } from "@/lib/track";
 import { learningToolStyles } from "./learning-tool-styles";
@@ -23,6 +23,7 @@ export function StudyTool({ id }: { id: string }) {
       if(stage==="finish") { countAssessment(stage,subject); trackAssessmentComplete(subject); }
     };
     window.addEventListener("g2m:assessment",onAssessment);
+    if(id.endsWith("-flashcards")) countFlashcards(id);
     import(/* webpackIgnore: true */ url).then((tool: ToolModule) => {
       if(!active) return;
       // Only build-generated, same-origin content is mounted; no user HTML.

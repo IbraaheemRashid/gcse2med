@@ -71,7 +71,8 @@ export default function PrivacyPage() {
             <strong>Daily totals.</strong> We count how many assessments are started and
             finished each day, and how many times the chat form is opened and sent, in
             each subject and by how visitors reached the site (for example one of our adverts or
-            a Google search), in a Google spreadsheet. The count holds only the date, the subject
+            a Google search), in a Google spreadsheet. We also count how many times each
+            subject’s flashcards are opened. The count holds only the date, the subject
             or that source, and totals. It uses no cookie, says nothing about who you are and is
             not shared with Meta.
           </li>

@@ -22,3 +22,8 @@ export function countAssessment(stage: "start" | "finish", subject: string) {
 export function countConsultationOpen() {
   send("consult-open", "site");
 }
+
+/** A set of flashcards was opened. `id` is one of the names in lib/count-resources.ts. */
+export function countFlashcards(id: string) {
+  send("resource-open", id);
+}

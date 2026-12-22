@@ -1,11 +1,13 @@
 import { NextResponse } from "next/server";
 import { countLabel } from "@/lib/came-from";
+import { resourceIds } from "@/lib/count-resources";
 import { recordCount, type CountStage } from "@/lib/count-server";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 
-// Tallies assessments started and finished, and consultation forms opened, for every
-// visitor. Only the stage, subject and a fixed label for how the visit arrived are
-// passed on: no cookie, IP address, answers or score. Nothing here goes to Meta.
+// Tallies assessments started and finished, flashcards opened, and consultation forms
+// opened, for every visitor. Only the stage, subject or flashcard set and a fixed label
+// for how the visit arrived are passed on: no cookie, IP address, answers or score.
+// Nothing here goes to Meta.
 const assessmentStages = new Set(["start", "finish"]);
 const subjects = new Set(["biology", "chemistry", "physics", "maths"]);
 
@@ -22,6 +24,8 @@ export async function POST(request: Request) {
   if (stage === "consult-open") {
     // Sending the request is counted by the contact route, once it is accepted.
     await recordCount(stage, "site", source);
+  } else if (stage === "resource-open" && resourceIds.has(subject)) {
+    await recordCount(stage, subject, source);
   } else if (assessmentStages.has(stage) && subjects.has(subject)) {
     await recordCount(stage as CountStage, subject, source);
   } else {
