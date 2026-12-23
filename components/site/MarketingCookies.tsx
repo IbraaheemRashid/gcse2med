@@ -96,9 +96,10 @@ export function MarketingCookies() {
         >
           <h2 id="marketing-cookie-title" className="text-lg font-bold">Optional cookies</h2>
           <p className="mt-2 text-sm leading-relaxed">
-            Can we use Google Analytics, and tell Meta (Facebook and Instagram), to see which pages you visit, when
-            you start or finish an assessment and when you ask for a chat? It shows us how the site and our ads
-            perform. We don’t send your answers or score.
+            Can we use Google Analytics to see which pages and sections you view, what you press, what you watch and
+            how far you get, and tell Meta (Facebook and Instagram) when you visit, start or finish an assessment or
+            ask for a chat? It shows us how the site and our ads perform. We don’t send your answers, score or
+            anything you type.
             You can use every assessment either way. If you’re under 13, choose “Keep off”.
             {" "}<Link href="/privacy#advertising-cookies" className="underline" onClick={() => { setDismissed(true); setEditing(false); }}>Privacy policy</Link>
           </p>

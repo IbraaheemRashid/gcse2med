@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Video } from "@/content/video";
+import { trackEvent } from "@/lib/track";
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
@@ -59,6 +60,21 @@ export function VerticalVideo({
 
   const autoplays = mode === "feed" && !reduced;
 
+  // A clip that starts by itself is not a view. It counts from the moment someone
+  // presses play or turns the sound on.
+  const chosen = useRef(false);
+  const counted = useRef(new Set<number>());
+  const count = useCallback((percent: number) => {
+    if (!chosen.current || counted.current.has(percent)) return;
+    counted.current.add(percent);
+    const event = percent === 0 ? "video_start" : percent === 100 ? "video_complete" : "video_progress";
+    trackEvent(event, { video_title: video.label, video_percent: String(percent) });
+  }, [video.label]);
+  const choose = useCallback(() => {
+    chosen.current = true;
+    count(0);
+  }, [count]);
+
   /* Play only while on screen. Without this every vertical video on the page
      downloads and decodes at once, which on a phone is the difference between
      a page that scrolls and one that stutters. */
@@ -87,6 +103,7 @@ export function VerticalVideo({
     if (!el) return;
     setStarted(true);
     if (el.paused) {
+      choose();
       if (mode === "click") {
         el.muted = false;
         setMuted(false);
@@ -95,7 +112,7 @@ export function VerticalVideo({
     } else {
       el.pause();
     }
-  }, [mode]);
+  }, [mode, choose]);
 
   const toggleMute = useCallback((event: React.MouseEvent) => {
     event.stopPropagation();
@@ -103,8 +120,9 @@ export function VerticalVideo({
     if (!el) return;
     el.muted = !el.muted;
     setMuted(el.muted);
+    if (!el.muted) choose();
     if (el.paused) el.play().catch(() => {});
-  }, []);
+  }, [choose]);
 
   return (
     <div
@@ -125,7 +143,12 @@ export function VerticalVideo({
         onPause={() => setPlaying(false)}
         onTimeUpdate={(e) => {
           const el = e.currentTarget;
-          if (el.duration) setProgress((el.currentTime / el.duration) * 100);
+          if (!el.duration) return;
+          const done = (el.currentTime / el.duration) * 100;
+          setProgress(done);
+          for (const percent of [25, 50, 75]) if (done >= percent) count(percent);
+          // A looping clip never "ends", so the last moments count as finished.
+          if (done >= 95) count(100);
         }}
       />
 

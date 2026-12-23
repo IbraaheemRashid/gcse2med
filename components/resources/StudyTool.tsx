@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { countAssessment, countFlashcards } from "@/lib/count";
 import { createToolEnvironment } from "@/lib/learning-tool-runtime";
-import { trackAssessmentComplete, trackAssessmentStart } from "@/lib/track";
+import { trackAssessmentComplete, trackAssessmentStart, trackEvent } from "@/lib/track";
 import { learningToolStyles } from "./learning-tool-styles";
 
 type ToolModule = { markup: string; styles: string; mount: (...args: ReturnType<typeof createToolEnvironment>["args"]) => void };
@@ -23,6 +23,17 @@ export function StudyTool({ id }: { id: string }) {
       if(stage==="finish") { countAssessment(stage,subject); trackAssessmentComplete(subject); }
     };
     window.addEventListener("g2m:assessment",onAssessment);
+    // How far through an assessment people get. Only the question number is read.
+    const reached = new Set<number>();
+    const progress = id.endsWith("-assessment") ? new MutationObserver(() => {
+      const [, at, of] = root.querySelector(".progress-label span")?.textContent?.match(/Question (\d+) of (\d+)/) ?? [];
+      for (const step of [25, 50, 75]) {
+        if (!at || reached.has(step) || Number(at) / Number(of) * 100 < step) continue;
+        reached.add(step);
+        trackEvent("assessment_progress", { subject: id.replace("-assessment", ""), step: `${step}%` });
+      }
+    }) : null;
+    progress?.observe(root, { childList: true, subtree: true });
     if(id.endsWith("-flashcards")) countFlashcards(id);
     import(/* webpackIgnore: true */ url).then((tool: ToolModule) => {
       if(!active) return;
@@ -36,7 +47,7 @@ export function StudyTool({ id }: { id: string }) {
       environment?.dispose();
       setStatus("error");
     });
-    return () => { active=false; window.removeEventListener("g2m:assessment",onAssessment); environment?.dispose(); };
+    return () => { active=false; progress?.disconnect(); window.removeEventListener("g2m:assessment",onAssessment); environment?.dispose(); };
   }, [id]);
   return <div className="study-tool">
     {status==="loading" && <p role="status" className="rounded-card border border-ink-200 bg-white p-8 text-ink-600">Loading your study tools…</p>}

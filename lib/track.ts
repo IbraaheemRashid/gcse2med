@@ -25,6 +25,11 @@ function sendGoogle(event: string, params: Record<string, string>) {
   }
 }
 
+/** Anything else worth counting: what was pressed, opened or watched. Google Analytics only. */
+export function trackEvent(event: string, params: Record<string, string> = {}) {
+  sendGoogle(event, Object.fromEntries(Object.entries(params).map(([key, value]) => [key, value.slice(0, 100)])));
+}
+
 /** A new assessment was started. */
 export function trackAssessmentStart(subject: string) {
   send("trackCustom", "AssessmentStart", { subject });

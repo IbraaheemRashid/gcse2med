@@ -8,7 +8,7 @@ import { Turnstile } from "@/components/site/Turnstile";
 import { site } from "@/content/site";
 import { subjects, levels } from "@/content/subjects";
 import { countConsultationOpen } from "@/lib/count";
-import { trackBookingLead } from "@/lib/track";
+import { trackBookingLead, trackEvent } from "@/lib/track";
 import { cameFrom } from "@/lib/came-from";
 
 const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
@@ -65,9 +65,11 @@ export function ContactForm({ consultation = false }: { consultation?: boolean }
 
       setStatus("sent");
       if (consultation) trackBookingLead();
+      else trackEvent("contact_message");
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Something went wrong.");
       setStatus("error");
+      trackEvent("form_error", { area: consultation ? "Chat request" : "Contact form" });
     }
   }
 

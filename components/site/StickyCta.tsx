@@ -24,6 +24,7 @@ export function StickyCta() {
 
   return (
     <div
+      data-sticky-bar
       /* pb keeps it clear of the iOS home indicator; the wrapper is
          pointer-events-none so the strip either side of the bar does not
          swallow taps on the page beneath it. */

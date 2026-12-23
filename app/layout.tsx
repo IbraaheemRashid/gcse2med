@@ -8,6 +8,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { BookingProvider } from "@/components/site/BookingProvider";
 import { StickyCta } from "@/components/site/StickyCta";
+import { SiteTracking } from "@/components/site/SiteTracking";
 import { metaPixelBase } from "@/lib/meta-pixel";
 
 const inter = Inter({
@@ -94,6 +95,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </main>
           <Footer />
           <StickyCta />
+          <SiteTracking />
         </BookingProvider>
         {/* The insights script only exists on Vercel — rendering it elsewhere
             just 404s in the console on local and self-hosted runs. */}

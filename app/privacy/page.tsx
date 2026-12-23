@@ -141,8 +141,11 @@ export default function PrivacyPage() {
           If you allow optional cookies, Google Analytics receives the address of the pages you
           visit, how you reached the site, details of your browser and device, your approximate
           location and cookie identifiers, and actions such as scrolling, downloading a file,
-          using a form or clicking a link to another website. It is also told when an assessment
-          is started or finished (and in which subject) and when a chat request is sent. Google uses this to
+          using a form or clicking a link to another website. It is also told which buttons and links
+          you press, which headings you reach, which questions you open, which videos
+          you play and how far, how far through an assessment you get, when one is started or finished
+          (and in which subject) and when a chat request or message is sent. We do not send your answers,
+          your score or anything you type into a box. Google uses this to
           provide our reports, and we have not turned on its advertising features. See{" "}
           <a href="https://policies.google.com/privacy">Google’s privacy policy</a>.
         </p>
