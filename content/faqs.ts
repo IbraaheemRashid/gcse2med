@@ -14,7 +14,7 @@ export const pricingFaqs: Faq[] = [
   {
     question: "What happens in the free chat?",
     answer:
-      "A free 30-minute video call with the founders, student and parent. We ask about where your child is now, what they find hardest, and what you want by results day. If we are not the right fit, we will say so.",
+      "A free 10 minute call or WhatsApp with one of the founders. We ask about where your child is now, what they find hardest, and what you want by results day. If we are not the right fit, we will say so.",
   },
   {
     question: "Do you cover our exam board?",

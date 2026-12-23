@@ -83,7 +83,7 @@ export function MarketingCookies() {
     setEditing(false);
   }
 
-  const buttonStyle = "rounded-lg border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-900 hover:bg-ink-50";
+  const buttonStyle = "rounded-lg border border-ink-300 bg-white px-2 py-2 text-[13px] font-semibold text-ink-900 hover:bg-ink-50";
   return (
     <>
       <button type="button" className="underline hover:text-brand-700" onClick={() => setEditing(true)}>
@@ -92,25 +92,23 @@ export function MarketingCookies() {
       {showChoices && (
         <section
           aria-labelledby="marketing-cookie-title"
-          className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-lg rounded-card border border-ink-200 bg-white p-5 text-left text-ink-900 shadow-lg"
+          className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-md rounded-card border border-ink-200 bg-white p-3 text-left text-ink-900 shadow-lg"
         >
-          <h2 id="marketing-cookie-title" className="text-lg font-bold">Optional cookies</h2>
-          <p className="mt-2 text-sm leading-relaxed">
-            Can we use Google Analytics to see which pages and sections you view, what you press, what you watch and
-            how far you get, and tell Meta (Facebook and Instagram) when you visit, start or finish an assessment or
-            ask for a chat? It shows us how the site and our ads perform. We don’t send your answers, score or
-            anything you type.
-            You can use every assessment either way. If you’re under 13, choose “Keep off”.
+          <h2 id="marketing-cookie-title" className="sr-only">Optional cookies</h2>
+          <p className="text-[13px] leading-snug">
+            <strong>Optional cookies.</strong> Can Google Analytics see what you view, press and watch here, and can we
+            tell Meta when you visit, do an assessment or ask for a chat? We never send your answers, score or anything
+            you type. Under 13? Choose “Keep off”.
             {" "}<Link href="/privacy#advertising-cookies" className="underline" onClick={() => { setDismissed(true); setEditing(false); }}>Privacy policy</Link>
           </p>
           {editing && choice && (
-            <p className="mt-2 text-sm">Optional cookies are currently {choice === "allow" ? "on" : "off"}.</p>
+            <p className="mt-2 text-[13px]">Optional cookies are currently {choice === "allow" ? "on" : "off"}.</p>
           )}
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="mt-2 grid grid-cols-2 gap-2">
             <button type="button" className={buttonStyle} onClick={() => save("decline")}>
               {choice === "allow" ? "Turn off" : "Keep off"}
             </button>
-            <button type="button" className={buttonStyle} onClick={() => save("allow")}>I’m 13 or older and agree</button>
+            <button type="button" className={buttonStyle} onClick={() => save("allow")}>I’m 13 or over, I agree</button>
           </div>
         </section>
       )}

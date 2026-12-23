@@ -20,6 +20,80 @@ const options = subjects.flatMap((subject) =>
   }),
 );
 
+function SubjectField() {
+  return (
+    <Field label="Subject of interest" optional>
+      <select name="subject" defaultValue="" className={inputClasses}>
+        <option value="">Not sure yet</option>
+        {options.map((option) => (
+          <option key={option} value={option}>
+            {option}
+          </option>
+        ))}
+      </select>
+    </Field>
+  );
+}
+
+function TipsOptIn() {
+  return (
+    <label className="mt-5 flex items-start gap-3 text-sm text-ink-600">
+      <input name="marketingConsent" type="checkbox" className={checkboxClasses} />
+      <span>
+        Send me occasional revision tips and updates from GCSE2MED. You can unsubscribe at any time.
+      </span>
+    </label>
+  );
+}
+
+/** Three things are enough to ring a parent back. The rest is there for anyone who wants it. */
+function ChatFields() {
+  return (
+    <>
+      <div className="grid gap-3 sm:gap-5">
+        <Field label="Your name">
+          <input name="name" required minLength={2} maxLength={80} autoComplete="name" className={inputClasses} />
+        </Field>
+        <Field label="Phone or WhatsApp number">
+          <input name="phone" required minLength={7} maxLength={40} type="tel" autoComplete="tel" className={inputClasses} />
+        </Field>
+        <Field label="Your child’s year">
+          <select name="yearGroup" required defaultValue="" className={inputClasses}>
+            <option value="" disabled>Choose a year</option>
+            <option value="Year 9">Year 9</option>
+            <option value="Year 10">Year 10</option>
+            <option value="Year 11">Year 11</option>
+            <option value="Resitting">Resitting</option>
+            <option value="Other">Other</option>
+          </select>
+        </Field>
+      </div>
+
+      <details className="mt-3 text-sm">
+        <summary className="cursor-pointer py-1 font-semibold text-brand-700">
+          Add a best time, subject or email (optional)
+        </summary>
+        <div className="mt-3 grid gap-3.5 sm:gap-5">
+          <Field label="Best time to call (UK)">
+            <select name="bestTime" defaultValue="" className={inputClasses}>
+              <option value="">Any time</option>
+              <option value="Weekday daytime">Weekday daytime</option>
+              <option value="Weekday after school (4 to 6pm)">Weekday after school (4 to 6pm)</option>
+              <option value="Weekday evening (6 to 9pm)">Weekday evening (6 to 9pm)</option>
+              <option value="Weekend">Weekend</option>
+            </select>
+          </Field>
+          <SubjectField />
+          <Field label="Email address">
+            <input name="email" type="email" autoComplete="email" className={inputClasses} />
+          </Field>
+        </div>
+        <TipsOptIn />
+      </details>
+    </>
+  );
+}
+
 export function ContactForm({ consultation = false }: { consultation?: boolean }) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
@@ -39,7 +113,7 @@ export function ContactForm({ consultation = false }: { consultation?: boolean }
     const form = new FormData(event.currentTarget);
     const yearGroup = String(form.get("yearGroup") ?? "");
     const bestTime = String(form.get("bestTime") ?? "") || "Any time";
-    const emailBody = `Name: ${form.get("name")}\nEmail: ${form.get("email")}\nPhone: ${form.get("phone") || "Not provided"}\nSubject: ${form.get("subject") || "Not sure yet"}\n${consultation ? `Year group: ${yearGroup}\nBest time to call: ${bestTime}\n` : ""}${form.get("message") || "Please contact me to arrange a chat."}`;
+    const emailBody = `Name: ${form.get("name")}\nEmail: ${form.get("email") || "Not provided"}\nPhone: ${form.get("phone") || "Not provided"}\nSubject: ${form.get("subject") || "Not sure yet"}\n${consultation ? `Year group: ${yearGroup}\nBest time to call: ${bestTime}\n` : ""}${form.get("message") || "Please contact me to arrange a chat."}`;
     setEmailFallback(`mailto:${site.email}?subject=${encodeURIComponent(consultation ? "Free chat request" : "Website enquiry")}&body=${encodeURIComponent(emailBody)}`);
 
     try {
@@ -78,7 +152,9 @@ export function ContactForm({ consultation = false }: { consultation?: boolean }
       <div className="rounded-card border border-emerald-200 bg-emerald-50 p-8">
         <h2 className="text-xl font-bold text-emerald-900">{consultation ? "Chat request sent" : "Message sent"}</h2>
         <p className="mt-3 text-[15px] leading-relaxed text-emerald-800">
-          Thank you — we’ll be in touch using the contact details you provided. {consultation ? "Your preferred time is a request; we’ll confirm an appointment with you." : "We look forward to hearing more about your child."}
+          {consultation
+            ? "Thank you. Yahiya or Subayr will call or WhatsApp you on the number you gave us. The call takes about 10 minutes."
+            : "Thank you. We’ll be in touch using the contact details you provided. We look forward to hearing more about your child."}
         </p>
       </div>
     );
@@ -87,63 +163,24 @@ export function ContactForm({ consultation = false }: { consultation?: boolean }
   return (
     <form
       onSubmit={onSubmit}
-      className="rounded-card border border-ink-200 bg-white p-6 shadow-card sm:p-8"
+      /* Keeps what was typed out of the web address if the page has not finished loading. */
+      method="post"
+      className={`rounded-card border border-ink-200 bg-white shadow-card sm:p-8 ${consultation ? "p-4" : "p-6"}`}
     >
-      {consultation ? <p className="mb-5 text-sm text-ink-600">Four quick details and we’ll call or WhatsApp you to fix a time. It takes about 10 minutes and there is no obligation.</p> : null}
-      <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Your name" className="sm:col-span-1">
-          <input name="name" required autoComplete="name" className={inputClasses} />
-        </Field>
-
-        <Field label="Email address" className="sm:col-span-1">
-          <input
-            name="email"
-            type="email"
-            required
-            autoComplete="email"
-            className={inputClasses}
-          />
-        </Field>
-
-        <Field label="Phone" className="sm:col-span-1">
-          <input name="phone" required minLength={7} maxLength={40} type="tel" autoComplete="tel" className={inputClasses} />
-        </Field>
-
-        {consultation ? (
-          <Field label="Your child’s year" className="sm:col-span-1">
-            <select name="yearGroup" required defaultValue="" className={inputClasses}>
-              <option value="" disabled>Choose a year</option>
-              <option value="Year 9">Year 9</option>
-              <option value="Year 10">Year 10</option>
-              <option value="Year 11">Year 11</option>
-              <option value="Resitting">Resitting</option>
-              <option value="Other">Other</option>
-            </select>
+      {consultation ? (
+        <ChatFields />
+      ) : (
+        <div className="grid gap-5 sm:grid-cols-2">
+          <Field label="Your name">
+            <input name="name" required autoComplete="name" className={inputClasses} />
           </Field>
-        ) : null}
-
-        <Field label="Subject of interest" optional className="sm:col-span-1">
-          <select name="subject" defaultValue="" className={inputClasses}>
-            <option value="">Not sure yet</option>
-            {options.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </Field>
-
-        {consultation ? (
-          <Field label="Best time to call (UK)" optional className="sm:col-span-1">
-            <select name="bestTime" defaultValue="" className={inputClasses}>
-              <option value="">Any time</option>
-              <option value="Weekday daytime">Weekday daytime</option>
-              <option value="Weekday after school (4 to 6pm)">Weekday after school (4 to 6pm)</option>
-              <option value="Weekday evening (6 to 9pm)">Weekday evening (6 to 9pm)</option>
-              <option value="Weekend">Weekend</option>
-            </select>
+          <Field label="Email address">
+            <input name="email" type="email" required autoComplete="email" className={inputClasses} />
           </Field>
-        ) : (
+          <Field label="Phone">
+            <input name="phone" required minLength={7} maxLength={40} type="tel" autoComplete="tel" className={inputClasses} />
+          </Field>
+          <SubjectField />
           <Field label="How can we help?" className="sm:col-span-2">
             <textarea
               name="message"
@@ -153,8 +190,8 @@ export function ContactForm({ consultation = false }: { consultation?: boolean }
               placeholder="Which year group is your child in, and what are you finding hardest at the moment?"
             />
           </Field>
-        )}
-      </div>
+        </div>
+      )}
 
       {/* Honeypot — hidden from people, irresistible to bots. */}
       <div aria-hidden="true" className="h-0 w-0 overflow-hidden">
@@ -164,17 +201,7 @@ export function ContactForm({ consultation = false }: { consultation?: boolean }
         </label>
       </div>
 
-      <label className="mt-5 flex items-start gap-3 text-sm text-ink-600">
-        <input
-          name="marketingConsent"
-          type="checkbox"
-          className={checkboxClasses}
-        />
-        <span>
-          Send me occasional revision tips and updates from GCSE2MED. You can
-          unsubscribe at any time.
-        </span>
-      </label>
+      {consultation ? null : <TipsOptIn />}
 
       <Turnstile siteKey={siteKey} onToken={setToken} />
 
@@ -184,12 +211,12 @@ export function ContactForm({ consultation = false }: { consultation?: boolean }
         </p>
       ) : null}
 
-      <Button type="submit" size="lg" className="mt-6" disabled={status === "sending"}>
-        {status === "sending" ? "Sending…" : consultation ? "Request a chat" : "Send message"}
+      <Button type="submit" size="lg" className={consultation ? "mt-3 w-full" : "mt-6"} disabled={status === "sending"}>
+        {status === "sending" ? "Sending…" : consultation ? "Get my free call" : "Send message"}
       </Button>
 
       <p className="mt-4 text-xs leading-relaxed text-ink-500">
-        We use your details to reply to your enquiry, and for updates only if you opt in. See our{" "}
+        {consultation ? "No obligation. " : null}We use your details to reply to your enquiry, and for updates only if you opt in. See our{" "}
         <Link href="/privacy" className="underline underline-offset-2 hover:text-brand-700">
           privacy policy
         </Link>

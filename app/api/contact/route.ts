@@ -50,14 +50,14 @@ export async function POST(request: Request) {
   const notification = {
     ...internalNotificationEmail(consultation ? "Free consultation request" : "New website enquiry", {
       Name: name,
-      Email: email,
+      Email: email || "Not given",
       Phone: phone || "—",
       "Subject of interest": subject || "—",
       Message: message,
-      "Marketing consent": marketingConsent ? "yes" : "no",
+      "Marketing consent": marketingConsent && email ? "yes" : "no",
       ...(consultation ? { "Came from": cameFrom || "Unknown" } : {}),
     }),
-    replyTo: email,
+    ...(email ? { replyTo: email } : {}),
   };
   const sent = consultation
     ? await sendEmail({ ...notification, to: site.email })
@@ -79,7 +79,7 @@ export async function POST(request: Request) {
     phone: phone ?? null,
     source: consultation ? "consultation" : "contact",
     message,
-    marketingConsent: marketingConsent ?? false,
+    marketingConsent: Boolean(marketingConsent && email),
     metadata: { subject: subject ?? null },
   });
 

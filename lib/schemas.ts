@@ -33,9 +33,12 @@ export const reportRequestSchema = submitAssessmentSchema.extend({
   turnstileToken: z.string().max(4096).optional(),
 });
 
-export const contactSchema = z.object({
+export const contactSchema = z
+  .object({
   name: z.string().trim().min(2, "Please enter your name").max(80),
-  email: emailSchema,
+  /** Blank is allowed on a chat request, which is answered by phone or WhatsApp. */
+  email: z.string().trim().toLowerCase().max(254).default("")
+    .refine((value) => value === "" || emailSchema.safeParse(value).success, "Enter a valid email address"),
   phone: z.string().trim().min(7, "Please enter a phone number").max(40)
     .regex(/^[+()\d\s.\-]+$/, "Please enter a valid phone number")
     .refine(value => value.replace(/\D/g, "").length >= 7, "Please enter a valid phone number"),
@@ -52,7 +55,11 @@ export const contactSchema = z.object({
    * trap. The route accepts the submission and quietly discards it instead.
    */
   website: z.string().max(200).optional(),
-});
+  })
+  .refine((value) => value.consultation || value.email !== "", {
+    path: ["email"],
+    message: "Enter an email address",
+  });
 
 export type SubmitAssessmentInput = z.infer<typeof submitAssessmentSchema>;
 export type ReportRequestInput = z.infer<typeof reportRequestSchema>;

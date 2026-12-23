@@ -57,8 +57,8 @@ export default function PrivacyPage() {
             results are shown on screen regardless.
           </li>
           <li>
-            <strong>Enquiries.</strong> Name, email address, optional phone number, the
-            subject you are interested in, and the message you send us. A chat
+            <strong>Enquiries.</strong> Name, phone number, email address, your child’s year group, the
+            subject you are interested in, and any message you send us. A chat
             request also tells us how you reached the site, for example from one of our
             adverts, where your browser makes that known. Nothing is saved on your device
             to do this.
